@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { whatsappLink } from "@/seo/site";
 
 export const FloatingWhatsApp = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -26,7 +27,14 @@ export const FloatingWhatsApp = () => {
 
   return (
     <a
-      href="https://wa.me/919322232899?text=Hi%2C%20I%20would%20like%20to%20connect."
+      href={whatsappLink("I would like to speak with a property advisor.")}
+      onClick={(e) => {
+        // Tell the advisor which page the visitor was reading.
+        const title = document.title.split("|")[0].trim();
+        e.currentTarget.href = whatsappLink(
+          `I was viewing "${title}" on your website and would like to speak with a property advisor.\n\nPage: ${window.location.href}`
+        );
+      }}
       target="_blank"
       rel="noopener noreferrer"
       className={`fixed bottom-[76px] right-6 md:bottom-[88px] md:right-8 z-[9999] flex items-center justify-center w-11 h-11 bg-[#25D366] text-white rounded-full shadow-lg hover:bg-[#20b858] transition-all duration-500 ${

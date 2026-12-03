@@ -38,7 +38,7 @@ export const pages = {
     path: "/contact",
     title: "Contact Parmar Properties | Parel Office, Phone & WhatsApp",
     description:
-      "Visit Parmar Properties at 208 Peninsula Centre, Parel, Mumbai 400012, call +91 22 6666 9733 or WhatsApp +91 93222 32899 to speak to a property advisor.",
+      "Visit Parmar Properties at 208 Peninsula Centre, Parel, Mumbai 400012, call or WhatsApp +91 93222 32899 to speak to a property advisor.",
   },
   faq: {
     path: "/faq",

@@ -190,6 +190,18 @@ export const masterPropertySchema = z.object({
   meta_description: z.string().max(255).optional().nullable(),
   /** Optional link to editorial micro-market page (legacy locations). */
   location_id: z.string().uuid().optional().nullable().or(z.literal("")),
+  /** Project facts (migration 019). */
+  listing_type: z.enum(["new", "resale", "rental"]).default("new"),
+  rent_per_month: z.string().max(80).optional().nullable(),
+  land_parcel: z.string().max(80).optional().nullable(),
+  oc_received: z.boolean().default(false),
+  oc_details: z.string().max(200).optional().nullable(),
+  youtube_url: z
+    .string()
+    .max(300)
+    .regex(/^$|^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//, "Paste a YouTube link (https://www.youtube.com/... or https://youtu.be/...)")
+    .optional()
+    .nullable(),
 });
 
 export const propertyConfigurationSchema = z.object({
@@ -354,6 +366,7 @@ export const siteBrandingSchema = z.object({
       instagram: z.string().url().optional().or(z.literal("")),
       x: z.string().url().optional().or(z.literal("")),
       youtube: z.string().url().optional().or(z.literal("")),
+      facebook: z.string().url().optional().or(z.literal("")),
     })
     .default({ linkedin: "", instagram: "", x: "" }),
 });

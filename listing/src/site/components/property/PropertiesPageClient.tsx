@@ -19,6 +19,8 @@ import {
   ArrowRight,
   ChevronDown,
   Check,
+  KeyRound,
+  Repeat,
 } from 'lucide-react';
 import { PropertyCard } from '@/site/components/property/PropertyCard';
 import { PrivateOpportunities } from '@/site/components/property/PrivateOpportunities';
@@ -27,6 +29,23 @@ import { ScrollProgressBar } from '@/site/components/ui/ScrollProgressBar';
 import { Property, PropertyCategory } from '@/site/types/property';
 import { BUY_PAGE_CONTENT, NEW_LAUNCHES_CONTENT, LUXURY_COLLECTION_CONTENT } from '@/site/data/content';
 import { fetchPropertyCards } from '@/site/lib/supabase/properties';
+import { whatsappUrl } from '@/site/lib/whatsapp';
+
+/** Headers for the Resale and Rent tabs (Buy / New Launches / Luxury live in content files). */
+const RESALE_HEADER = {
+  breadcrumb: 'Resale',
+  title: 'Resale Properties',
+  subtitle:
+    'Ready homes from owners across South Mumbai: see the actual flat, move in sooner, and buy with OC and society details verified by our advisors.',
+  tabLabel: 'Resale',
+};
+const RENT_HEADER = {
+  breadcrumb: 'Rent',
+  title: 'Rental Properties',
+  subtitle:
+    'Furnished and unfurnished homes for rent in Worli, Byculla, Mahalaxmi and across South Mumbai, with agreements and registration handled by our team.',
+  tabLabel: 'Rent',
+};
 
 function PropertiesContent({ initialProperties }: { initialProperties: Property[] | null }) {
   const router = useRouter();
@@ -35,14 +54,19 @@ function PropertiesContent({ initialProperties }: { initialProperties: Property[
   // Active Category Tab: 'buy' | 'new-launches' | 'luxury-collection'
   const rawTab = searchParams ? searchParams.get('tab') : null;
   const activeTab: PropertyCategory =
-    rawTab === 'new-launches'
-      ? 'new-launches'
-      : rawTab === 'luxury-collection'
-      ? 'luxury-collection'
+    rawTab === 'new-launches' || rawTab === 'luxury-collection' || rawTab === 'resale' || rawTab === 'rent'
+      ? rawTab
       : 'buy';
 
   // Filter States
   const [selectedLocality, setSelectedLocality] = useState<string>(searchParams?.get('location') || 'All');
+  // Header "Locations" links change only ?location= on this same page: follow them.
+  const urlLocation = searchParams?.get('location') || 'All';
+  const [lastUrlLocation, setLastUrlLocation] = useState(urlLocation);
+  if (urlLocation !== lastUrlLocation) {
+    setLastUrlLocation(urlLocation);
+    setSelectedLocality(urlLocation);
+  }
   const [selectedBhk, setSelectedBhk] = useState<string>(searchParams?.get('bhk') || 'All');
   const [selectedPossession, setSelectedPossession] = useState<string>(
     searchParams?.get('status') || searchParams?.get('possession') || 'All'
@@ -133,22 +157,29 @@ function PropertiesContent({ initialProperties }: { initialProperties: Property[
 
   // 1. Base categorized list
   const baseCategoryProperties = useMemo(() => {
+    // Rentals only appear in the Rent tab; every other tab is for sale.
+    const forSale = properties.filter((p) => p.listingType !== 'rental');
+    if (activeTab === 'rent') return properties.filter((p) => p.listingType === 'rental');
+    if (activeTab === 'resale') return properties.filter((p) => p.listingType === 'resale');
     if (activeTab === 'new-launches') {
-      return properties.filter((p) => p.isNewLaunch);
+      return forSale.filter((p) => p.isNewLaunch);
     }
     if (activeTab === 'luxury-collection') {
-      return properties.filter((p) => p.isLuxuryCollection);
+      return forSale.filter((p) => p.isLuxuryCollection);
     }
-    // BUY tab: All verified residences
-    return properties;
+    // BUY tab: everything for sale (new and resale)
+    return forSale;
   }, [properties, activeTab]);
 
   // Counts for each tab badge
   const counts = useMemo(() => {
+    const forSale = properties.filter((p) => p.listingType !== 'rental');
     return {
-      buy: properties.length,
-      newLaunches: properties.filter((p) => p.isNewLaunch).length,
-      luxuryCollection: properties.filter((p) => p.isLuxuryCollection).length,
+      buy: forSale.length,
+      newLaunches: forSale.filter((p) => p.isNewLaunch).length,
+      luxuryCollection: forSale.filter((p) => p.isLuxuryCollection).length,
+      resale: properties.filter((p) => p.listingType === 'resale').length,
+      rent: properties.filter((p) => p.listingType === 'rental').length,
     };
   }, [properties]);
 
@@ -219,6 +250,8 @@ function PropertiesContent({ initialProperties }: { initialProperties: Property[
           {activeTab === 'buy' && BUY_PAGE_CONTENT.header.breadcrumb}
           {activeTab === 'new-launches' && NEW_LAUNCHES_CONTENT.header.breadcrumb}
           {activeTab === 'luxury-collection' && LUXURY_COLLECTION_CONTENT.header.breadcrumb}
+          {activeTab === 'resale' && RESALE_HEADER.breadcrumb}
+          {activeTab === 'rent' && RENT_HEADER.breadcrumb}
         </span>
       </div>
 
@@ -230,11 +263,15 @@ function PropertiesContent({ initialProperties }: { initialProperties: Property[
               {activeTab === 'buy' && BUY_PAGE_CONTENT.header.title}
               {activeTab === 'new-launches' && NEW_LAUNCHES_CONTENT.header.title}
               {activeTab === 'luxury-collection' && LUXURY_COLLECTION_CONTENT.header.title}
+              {activeTab === 'resale' && RESALE_HEADER.title}
+              {activeTab === 'rent' && RENT_HEADER.title}
             </h1>
             <p className="text-xs sm:text-sm text-[#5B605F] mt-2 font-sans max-w-2xl leading-relaxed">
               {activeTab === 'buy' && BUY_PAGE_CONTENT.header.subtitle}
               {activeTab === 'new-launches' && NEW_LAUNCHES_CONTENT.header.subtitle}
               {activeTab === 'luxury-collection' && LUXURY_COLLECTION_CONTENT.header.subtitle}
+              {activeTab === 'resale' && RESALE_HEADER.subtitle}
+              {activeTab === 'rent' && RENT_HEADER.subtitle}
             </p>
           </div>
 
@@ -368,6 +405,50 @@ function PropertiesContent({ initialProperties }: { initialProperties: Property[
               }`}
             >
               {counts.luxuryCollection}
+            </span>
+          </button>
+
+          {/* 4. RESALE TAB */}
+          <button
+            onClick={() => handleTabChange('resale')}
+            className={`w-full sm:w-auto sm:flex-1 py-2.5 sm:py-3 px-3.5 sm:px-4 text-[11px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.15em] font-semibold transition-all duration-200 flex items-center justify-between sm:justify-center gap-2 cursor-pointer rounded-xs sm:rounded-none ${
+              activeTab === 'resale'
+                ? 'bg-[#15181A] text-white shadow-xs'
+                : 'bg-white sm:bg-transparent border border-[#CFD1CA] sm:border-0 text-[#15181A] hover:bg-[#EDEEE9]'
+            }`}
+          >
+            <div className="flex items-center gap-2">
+              <Repeat className="w-3.5 h-3.5 shrink-0" />
+              <span>{RESALE_HEADER.tabLabel}</span>
+            </div>
+            <span
+              className={`text-[10px] px-2 py-0.5 rounded-full font-mono ${
+                activeTab === 'resale' ? 'bg-white/20 text-white' : 'bg-[#CFD1CA]/60 text-[#15181A]'
+              }`}
+            >
+              {counts.resale}
+            </span>
+          </button>
+
+          {/* 5. RENT TAB */}
+          <button
+            onClick={() => handleTabChange('rent')}
+            className={`w-full sm:w-auto sm:flex-1 py-2.5 sm:py-3 px-3.5 sm:px-4 text-[11px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.15em] font-semibold transition-all duration-200 flex items-center justify-between sm:justify-center gap-2 cursor-pointer rounded-xs sm:rounded-none ${
+              activeTab === 'rent'
+                ? 'bg-[#15181A] text-white shadow-xs'
+                : 'bg-white sm:bg-transparent border border-[#CFD1CA] sm:border-0 text-[#15181A] hover:bg-[#EDEEE9]'
+            }`}
+          >
+            <div className="flex items-center gap-2">
+              <KeyRound className="w-3.5 h-3.5 shrink-0" />
+              <span>{RENT_HEADER.tabLabel}</span>
+            </div>
+            <span
+              className={`text-[10px] px-2 py-0.5 rounded-full font-mono ${
+                activeTab === 'rent' ? 'bg-white/20 text-white' : 'bg-[#CFD1CA]/60 text-[#15181A]'
+              }`}
+            >
+              {counts.rent}
             </span>
           </button>
         </div>
@@ -692,8 +773,22 @@ function PropertiesContent({ initialProperties }: { initialProperties: Property[
                 No Residences Found In This View
               </h3>
               <p className="text-sm text-[#5B605F] max-w-md mx-auto mb-6">
-                Try widening your budget filter or switching categories to explore other verified Mumbai properties.
+                {activeTab === 'rent' || activeTab === 'resale'
+                  ? `Many ${activeTab === 'rent' ? 'rental' : 'resale'} homes are shared privately and are not listed online. Tell us your requirement and an advisor will send matching options.`
+                  : 'Try widening your budget filter or switching categories to explore other verified Mumbai properties.'}
               </p>
+              {activeTab === 'rent' || activeTab === 'resale' ? (
+                <a
+                  href={whatsappUrl(
+                    `Hello Parmar Properties,\n\nI am looking for a ${activeTab === 'rent' ? 'home on rent' : 'resale property'} in South Mumbai.\nPreferred location: \nConfiguration: \nBudget: \n\nPlease share suitable options.\n\nThank you.`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block mb-3 mr-2 px-6 py-3 bg-[#25D366] hover:bg-[#1EB257] text-white text-xs uppercase tracking-widest font-semibold transition-colors"
+                >
+                  Share requirement on WhatsApp
+                </a>
+              ) : null}
               <button
                 onClick={resetFilters}
                 className="px-6 py-3 bg-[#C5282F] hover:bg-[#A31D23] text-white text-xs uppercase tracking-widest font-semibold transition-colors cursor-pointer"

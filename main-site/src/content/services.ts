@@ -51,7 +51,7 @@ export const servicePages: ServicePage[] = [
       "Parmar Properties helps you buy luxury apartments and homes in South Mumbai, from Worli and Malabar Hill to Mahalaxmi and Tardeo. We shortlist new-launch, pre-launch and resale options, guide you on pricing and payment plans, and support you through due diligence, negotiation and registration.",
     imageUrl: buyImg,
     imageAlt: "Luxury apartment interior in South Mumbai",
-    whatsappText: "Hi, I am looking to buy a property in South Mumbai.",
+    whatsappText: "I am looking to buy a property in South Mumbai. Please share suitable options within my budget.",
     browse: { label: "Browse properties", href: "/listing/properties" },
     related: [
       { label: "Buying a luxury home in Mumbai: 15 things to check before you book", href: "/blog/buying-a-luxury-home-in-mumbai-15-things-to-check-before-you-book" },
@@ -112,7 +112,7 @@ export const servicePages: ServicePage[] = [
       "Parmar Properties helps owners sell luxury homes and commercial spaces in South Mumbai at the right price. We advise on pricing from recent comparable deals, present your property discreetly to a qualified network of HNI, NRI and business-family buyers, and manage negotiation and paperwork through to closing.",
     imageUrl: sellImg,
     imageAlt: "Premium South Mumbai residence prepared for sale",
-    whatsappText: "Hi, I would like to sell my property in South Mumbai.",
+    whatsappText: "I would like to sell my property in South Mumbai and need a valuation and selling plan.",
     sections: [
       {
         question: "How do you price a South Mumbai property for sale?",
@@ -157,7 +157,7 @@ export const servicePages: ServicePage[] = [
       "Parmar Properties helps tenants find and landlords lease premium apartments, offices and retail spaces across South Mumbai. We match requirements to the right property, negotiate rent, deposit and lock-in terms, and coordinate the leave-and-licence agreement and its registration.",
     imageUrl: leaseImg,
     imageAlt: "Furnished luxury apartment available to lease in South Mumbai",
-    whatsappText: "Hi, I am interested in leasing a property in South Mumbai.",
+    whatsappText: "I am interested in leasing a property in South Mumbai. Please share available options.",
     sections: [
       {
         question: "How does Parmar Properties help tenants?",
@@ -201,7 +201,7 @@ export const servicePages: ServicePage[] = [
       "Parmar Properties helps Non-Resident Indians buy, sell and lease property in Mumbai without needing to be in the city for every step. We build a remote shortlist, arrange virtual and in-person visits, explain payment and documentation requirements, and coordinate with your lawyer and bank from booking to registration.",
     imageUrl: nriImg,
     imageAlt: "NRI family reviewing Mumbai property investment options",
-    whatsappText: "Hi, I am an NRI and need help with property in Mumbai.",
+    whatsappText: "I am an NRI and need help buying or managing a property in Mumbai.",
     browse: { label: "Browse properties", href: "/listing/properties" },
     related: [
       { label: "The NRI guide to buying property in Mumbai in 2026", href: "/blog/the-nri-guide-to-buying-property-in-mumbai-in-2026" },

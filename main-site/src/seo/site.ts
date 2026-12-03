@@ -19,7 +19,7 @@ export const site = {
   logoPath: "/logo.png",
   defaultOgImagePath: "/og-default.jpg",
   email: "office@parmarproperties.in",
-  officePhone: "+91-22-6666-9733",
+  officePhone: "+91-93222-32899",
   phones: ["+91-93222-32899", "+91-98191-20161", "+91-93230-41133"],
   whatsapp: "919322232899",
   address: {
@@ -74,5 +74,21 @@ export const site = {
 export const absoluteUrl = (path: string) =>
   /^https?:\/\//.test(path) ? path : `${SITE_URL}${path.startsWith("/") ? "" : "/"}${path}`;
 
-export const whatsappLink = (text: string) =>
-  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+/**
+ * Wraps a one-line request in a professional WhatsApp message:
+ * greeting, the request, a call-back line and a sign-off.
+ */
+export const whatsappMessage = (request: string) =>
+  [
+    "Hello Parmar Properties,",
+    "",
+    request.trim(),
+    "",
+    "Please have a property advisor contact me at a convenient time.",
+    "",
+    "Thank you.",
+  ].join("\n");
+
+/** Click-to-chat link on +91 93222 32899 with a professional pre-filled message. */
+export const whatsappLink = (request: string) =>
+  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(whatsappMessage(request))}`;

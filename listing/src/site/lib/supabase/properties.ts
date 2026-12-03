@@ -37,7 +37,8 @@ const PROPERTY_CARD_SELECT = `
   price, price_amount, price_display, price_on_request,
   carpet_area_sqft, carpet_area, super_area, possession_date, possession, floor,
   is_featured, recently_added, is_recommended, is_new_launch, is_luxury_collection,
-  cover_image, rera_id, rera_number, sort_order, updated_at,
+  cover_image, rera_id, rera_number, sort_order, updated_at, developer_name,
+  listing_type, rent_per_month, land_parcel, oc_received, oc_details,
   property_configurations ( variant_code, tab_label, title, area_range, carpet_area, price_indicator, display_order ),
   lookup_locations ( id, name, slug ),
   lookup_bhk ( id, name, slug ),
@@ -169,7 +170,15 @@ export function mapDbPropertyToFrontend(dbRow: Record<string, unknown>): Propert
         ? Number(dbRow.price_amount) / 10_000_000
         : 0;
   const price = Number.isFinite(priceRaw) ? priceRaw : 0;
-  const priceFormatted = dbRow.price_on_request
+  const listingType: Property['listingType'] =
+    dbRow.listing_type === 'resale' || dbRow.listing_type === 'rental' ? dbRow.listing_type : 'new';
+  const rentPerMonth =
+    typeof dbRow.rent_per_month === 'string' && dbRow.rent_per_month.trim()
+      ? dbRow.rent_per_month.trim()
+      : undefined;
+  const priceFormatted = listingType === 'rental'
+    ? rentPerMonth ?? 'Rent on Request'
+    : dbRow.price_on_request
     ? 'Price on Request'
     : price > 0
       ? `₹${price.toFixed(2)} Cr`
@@ -383,6 +392,22 @@ export function mapDbPropertyToFrontend(dbRow: Record<string, unknown>): Propert
           }
         : undefined,
     floorPlans: floorPlans.length > 0 ? floorPlans : undefined,
+    listingType,
+    rentPerMonth,
+    landParcel:
+      typeof dbRow.land_parcel === 'string' && dbRow.land_parcel.trim()
+        ? dbRow.land_parcel.trim()
+        : undefined,
+    ocReceived:
+      Boolean(dbRow.oc_received) || /oc received/i.test(lookupStatus?.name ?? ''),
+    ocDetails:
+      typeof dbRow.oc_details === 'string' && dbRow.oc_details.trim()
+        ? dbRow.oc_details.trim()
+        : undefined,
+    youtubeUrl:
+      typeof dbRow.youtube_url === 'string' && dbRow.youtube_url.trim()
+        ? dbRow.youtube_url.trim()
+        : undefined,
   };
 }
 

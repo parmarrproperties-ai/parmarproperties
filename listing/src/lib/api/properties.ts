@@ -359,6 +359,12 @@ function toMasterPropertyPayload(
     meta_title: input.meta_title || null,
     meta_description: input.meta_description || null,
     location_id: locationId,
+    listing_type: input.listing_type ?? "new",
+    rent_per_month: input.rent_per_month?.trim() || null,
+    land_parcel: input.land_parcel?.trim() || null,
+    oc_received: input.oc_received ?? false,
+    oc_details: input.oc_details?.trim() || null,
+    youtube_url: input.youtube_url?.trim() || null,
 
     // Legacy dual-write
     name: input.title,

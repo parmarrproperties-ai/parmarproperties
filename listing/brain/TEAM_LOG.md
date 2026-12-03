@@ -28,6 +28,31 @@
 
 ## 📜 Activity Stream
 
+### [2026-12-03 08:00] — Claude (AI) & Parmar Properties — Website changes: OC, land parcel, rent/resale, developers, new launches, contact fixes
+- **Branch:** `claude/wonderful-pascal-4eqpl9`
+- **What Was Done:**
+  - Contact: landline +91 22 6666 9733 replaced by mobile +91 93222 32899 everywhere (both apps, SEO schema, PPC pages). Email unified to `office@parmarproperties.in` (listing used `contact@`/`advisory@parmarproperties.com`).
+  - WhatsApp: professional pre-filled messages. `src/site/lib/whatsapp.ts` (listing) and `whatsappLink()`/`whatsappMessage()` in `main-site/src/seo/site.ts`. Floating buttons add the page title + URL; project pages have "Enquire on WhatsApp" with project name, location and configuration.
+  - Social: Facebook / Instagram / YouTube / LinkedIn icons in the listing footer (`SocialIcons.tsx`, `SOCIAL_LINKS` in `common.content.ts`), `sameAs` in JSON-LD, Facebook field in Admin › Settings.
+  - Private Opportunities: plain-language explanation (what / who / how) and a one-step form. The fake OTP step (it showed "Demo OTP: 4821" and accepted any code) is removed; leads stay `is_otp_verified = false`.
+  - Migration **019**: `properties.listing_type` (new/resale/rental), `rent_per_month`, `land_parcel`, `oc_received`, `oc_details`, `youtube_url`; listings with status "Ready (OC received)" get `oc_received`; `site_branding` contact + social defaults fixed.
+  - Admin: new **Project Facts** card on the property form (listing type, rent, land parcel, OC switch + details, YouTube link).
+  - Public site: OC Received badge + New Launch / Resale / For Rent badges on cards; land parcel and developer on cards; detail page Project Facts row (land parcel, OC, possession, developer link), amenities always shown (empty state links to WhatsApp), YouTube embed (youtube-nocookie) with channel link, rental shows "Monthly Rent". Generic filler paragraphs in Developer Overview removed.
+  - `/properties`: **Resale** and **Rent** tabs; rentals excluded from Buy / New Launches / Luxury. `?location=` from the header now updates the filter on the same page.
+  - Header: New Launches, Buy ▾, Resale, Rent, Commercial, **Locations ▾ (Worli, Byculla, Mahalaxmi, Lower Parel, Prabhadevi, Malabar Hill, Tardeo)**, Developers, Blogs (main-site `/blog`), Insights.
+  - Home: highlighted **Newly Launched Projects** band (Featured now shows the other projects), **Commercial Properties** block (Buy / Pre-lease / Rent counts + latest 4), **Top Developers** logo wall, **Blogs** band.
+  - Developers: `src/site/data/developers.ts` (16 partners from the main-site About page, logos in `public/developers/`), pages `/developers` and `/developers/[slug]` (matched by `developer_name`), added to the sitemap when they have a published project.
+  - Main site: **Parmar Properties Journey** timeline on About (`JourneyTimeline.tsx`, `journey` in `content.ts`). Only 1981 and "Today" are dates; other labels are not years until the owner confirms.
+  - Data: `supabase/seed_2026_12_projects.sql` sets land parcel / OC / amenities on the 8 drafts and adds 5 researched projects (Runwal Raaya, Prestige Nautilus, Birla Niyaara, Piramal Aranya, Piramal Mahalaxmi) as Drafts, plus Byculla/Tardeo locations. Sources: [`docs/PROJECT_RESEARCH_2026-12.md`](../docs/PROJECT_RESEARCH_2026-12.md).
+- **Files Touched / Created:** [`019_project_facts_and_contact.sql`](../supabase/migrations/019_project_facts_and_contact.sql), [`seed_2026_12_projects.sql`](../supabase/seed_2026_12_projects.sql), [`Navbar.tsx`](../src/site/components/layout/Navbar.tsx), [`Footer.tsx`](../src/site/components/layout/Footer.tsx), [`HomeSpotlights.tsx`](../src/site/components/home/HomeSpotlights.tsx), [`PropertyCard.tsx`](../src/site/components/property/PropertyCard.tsx), [`OcBadge.tsx`](../src/site/components/property/OcBadge.tsx), [`PropertyDetailClient.tsx`](../src/site/components/property/PropertyDetailClient.tsx), [`PropertiesPageClient.tsx`](../src/site/components/property/PropertiesPageClient.tsx), [`PrivateOpportunities.tsx`](../src/site/components/property/PrivateOpportunities.tsx), [`developers.ts`](../src/site/data/developers.ts), `src/app/(site)/developers/**`, [`property-form.tsx`](../src/components/properties/property-form.tsx), [`properties.ts` (site)](../src/site/lib/supabase/properties.ts), validations, types, settings; main-site content, footer, About, FloatingWhatsApp.
+- **Current State:** `tsc` clean; `next build` OK (16 developer pages); no new ESLint errors (12 pre-existing). Migrations 001–019 + seed run clean (twice) on a local Postgres 16. Main site: vitest 100/100, `vite build` OK. UI checked in a browser against a mock API.
+- **Next Steps for Next Developer:**
+  1. Run `019_project_facts_and_contact.sql`, then `seed_2026_12_projects.sql`, in the Supabase SQL editor. **Until 019 runs, saving a property in the admin fails** (new columns).
+  2. Review the 5 new drafts: add photos, configurations, prices, RERA QR; confirm figures marked "(confirm)"; publish.
+  3. Kalpataru Oceana: switch "OC received" on once the OC copy is confirmed. Godrej Avenue Eleven: add land parcel.
+  4. Add YouTube walkthrough links per project; add rental and resale listings (Listing type in Project Facts).
+  5. Owner: confirm years for the Journey milestones in `main-site/src/content/content.ts`.
+
 ### [2026-10-18 02:45] — Claude (AI) & Parmar Properties — Per-page SEO
 - **Branch:** `seo-per-page` (based on `brain-update-perf-leads`)
 - **What Was Done:**

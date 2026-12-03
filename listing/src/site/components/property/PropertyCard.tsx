@@ -3,7 +3,8 @@
 import React, { useState } from 'react';
 import Image from "@/components/ui/image";
 import Link from 'next/link';
-import { MapPin, Maximize2, BedDouble, ArrowRight } from 'lucide-react';
+import { MapPin, Maximize2, BedDouble, ArrowRight, LandPlot } from 'lucide-react';
+import { OcBadge, ListingTypeBadge } from '@/site/components/property/OcBadge';
 import { Property } from '@/site/types/property';
 
 interface PropertyCardProps {
@@ -43,7 +44,15 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, priority =
           </div>
         )}
 
-
+        {/* Top badges: listing type / new launch (left), OC received (right) */}
+        <div className="absolute top-3 left-3 z-10">
+          <ListingTypeBadge listingType={property.listingType} isNewLaunch={property.isNewLaunch} />
+        </div>
+        {property.ocReceived ? (
+          <div className="absolute top-3 right-3 z-10">
+            <OcBadge details={property.ocDetails} />
+          </div>
+        ) : null}
 
         {/* Bottom Left Price Badge - Increased size and prominence */}
         <div className="absolute bottom-0 left-0 bg-[#15181A] text-white px-4 py-2 sm:px-5 sm:py-2.5 z-10 shadow-lg">
@@ -83,6 +92,20 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, priority =
               {property.possession}
             </div>
           </div>
+
+          {property.landParcel || property.developerName ? (
+            <div className="flex items-center justify-between gap-2 pt-2.5 text-[11px] text-[#5B605F]">
+              {property.landParcel ? (
+                <span className="flex items-center gap-1.5 min-w-0">
+                  <LandPlot className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span className="truncate">Land parcel: <strong className="text-[#15181A] font-semibold">{property.landParcel}</strong></span>
+                </span>
+              ) : <span />}
+              {property.developerName ? (
+                <span className="truncate text-right">by {property.developerName}</span>
+              ) : null}
+            </div>
+          ) : null}
         </div>
 
         {/* Card Footer: one RERA number (the first if a project has several wings); full list is on the property page */}

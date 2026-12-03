@@ -10,6 +10,7 @@
 // Re-export so any file that still does `import { BlogPost } from "@/content/content"`
 // continues to compile without changes.
 export type { BlogPost } from "@/lib/types";
+import { whatsappLink } from "@/seo/site";
 
 import t1 from "assets/testimonial1.webp";
 import t2 from "assets/testimonial2.webp";
@@ -58,7 +59,7 @@ export const navigation = {
     { label: "Blogs", href: "/blog", isDropdown: false },
     { label: "Contact", href: "/contact", isDropdown: false },
   ] as NavLink[],
-  ctaButton: { label: "Schedule Consultation", href: "https://wa.me/919322232899?text=Hi%2C%20I%20would%20like%20to%20schedule%20a%20consultation." } as CtaButton,
+  ctaButton: { label: "Schedule Consultation", href: whatsappLink("I would like to schedule a consultation with a property advisor regarding a property in South Mumbai.") } as CtaButton,
 };
 
 // ─── Hero Section ───────────────────────────────────────────
@@ -128,7 +129,7 @@ export const services = {
     },
   ] as ServiceItem[],
   ctaSection: {
-    ctaButton: { label: "Talk to an Expert", href: "https://wa.me/919322232899?text=Hi%2C%20I%20would%20like%20to%20talk%20to%20an%20expert." } as CtaButton,
+    ctaButton: { label: "Talk to an Expert", href: whatsappLink("I would like to speak with a real estate expert about my property requirement.") } as CtaButton,
   }
 };
 
@@ -156,7 +157,7 @@ export const support = {
       imageSrc: investmentAdvisoryImg,
       iconSrc: "https://c.animaapp.com/mq3zczchi8fb7N/assets/icon-6.svg",
       buttonText: "Let's Connect",
-      href: "https://wa.me/919322232899?text=Hi%2C%20I%20need%20investment%20advisory%20services.",
+      href: whatsappLink("I am looking for investment advisory on residential or commercial property in Mumbai."),
     },
     {
       title: "Exclusive Opportunities",
@@ -172,7 +173,7 @@ export const support = {
       imageSrc: completeSupportImg,
       iconSrc: "https://c.animaapp.com/mq3zczchi8fb7N/assets/icon-6.svg",
       buttonText: "Let's Connect",
-      href: "https://wa.me/919322232899?text=Hi%2C%20I%20would%20like%20to%20know%20more%20about%20your%20complete%20support.",
+      href: whatsappLink("I would like to know more about your end-to-end support, from shortlisting to registration and handover."),
     },
   ] as SupportCard[],
 };
@@ -229,7 +230,7 @@ export const agents = {
       baseColorClass: "text-neutral-200 font-medium",
     },
   ] as TextSegment[],
-  ctaButton: { label: "Connect With Us", href: "https://wa.me/919322232899?text=Hi%2C%20I%20want%20to%20join%20your%20team." } as CtaButton,
+  ctaButton: { label: "Connect With Us", href: whatsappLink("I am interested in joining the Parmar Properties team and would like to know about current openings.") } as CtaButton,
 };
 
 // ─── Testimonials Section ────────────────────────────────────
@@ -242,7 +243,7 @@ export const testimonials = {
   bottomBanner: {
     heading: "Are you The Next One!",
     subheading: "South Mumbai's Trusted Luxury Real Estate Advisory.",
-    cta: { label: "Let's Connect Now", href: "https://wa.me/919322232899?text=Hi%2C%20I%20am%20ready%20to%20connect." }
+    cta: { label: "Let's Connect Now", href: whatsappLink("I would like to discuss my property requirement with your team.") }
   },
   items: [
     { quote: "Finding a home in South Mumbai is as much about patience as it is about access. The team at Parmar Properties secured our dream duplex in Malabar Hill before it even hit the open market. Absolutely professional and highly connected!", author: "Anonymous", rating: 5, imageUrl: t1 },
@@ -257,7 +258,7 @@ export const testimonials = {
 export const cta = {
   headline: "Parmar Properties. <br/> South Mumbai's Trusted Luxury Real Estate Advisory.",
   backgroundImageUrl: "https://c.animaapp.com/mq3zczchi8fb7N/assets/14.webp",
-  primaryButton: { label: "Let's Get Started", href: "https://wa.me/919322232899?text=Hi%2C%20I%20want%20to%20get%20started." } as CtaButton,
+  primaryButton: { label: "Let's Get Started", href: whatsappLink("I would like to get started on buying, selling or leasing a property in Mumbai.") } as CtaButton,
   whatsapp: { label: "Chat on WhatsApp", phone: "919322232899" },
 };
 
@@ -306,7 +307,7 @@ export const footer = {
     { label: "Instagram", href: "https://www.instagram.com/parmar_properties" },
     { label: "Youtube", href: "https://www.youtube.com/@parmarpropertiesofficial" },
     { label: "Linkedin", href: "https://www.linkedin.com/company/parmar-properties-and-infrastructure-pvt-ltd/" },
-    { label: "Whatsapp", href: "https://wa.me/919322232899?text=Hi%2C%20I%20would%20like%20to%20connect." },
+    { label: "Whatsapp", href: whatsappLink("I would like to connect with a property advisor.") },
   ] as FooterLink[],
   legalLinks: [
     { label: "Terms & Conditions", href: "/terms-of-service" },
@@ -315,6 +316,51 @@ export const footer = {
   contact: [
     { label: "Head Office", value: "208, Peninsula Centre, Dr. S S Rao Road, Parel, Mumbai 400012", href: "https://www.google.com/maps/search/?api=1&query=Peninsula+Centre+Dr+S+S+Rao+Road+Parel+Mumbai+400012" },
     { label: "Email Us", value: "office@parmarproperties.in", href: "mailto:office@parmarproperties.in" },
-    { label: "Call Us", value: "+91 22 6666 9733", href: "tel:+912266669733" },
+    { label: "Call Us", value: "+91 93222 32899", href: "tel:+919322232899" },
   ] as ContactInfo[],
+};
+
+// ─── Parmar Properties Journey (About page timeline) ─────────
+// Only facts already stated on the site: founded 1981, three family leaders,
+// MahaRERA registration, the developer partners and the track-record numbers.
+// Labels other than 1981 and Today are not years: add real dates here once confirmed.
+export type JourneyMilestone = { year: string; title: string; text: string };
+
+export const journey = {
+  eyebrow: "Our Journey",
+  heading: "Four Decades of Trusted Real Estate Advice",
+  intro:
+    "From a single advisory desk in South Mumbai to a full-service real estate consultancy for families, investors, NRIs and businesses.",
+  milestones: [
+    {
+      year: "1981",
+      title: "The beginning",
+      text: "Mr. Jain Dilip P. Parmar founds Parmar Properties in South Mumbai with one idea: honest property advice that puts the client first.",
+    },
+    {
+      year: "Roots",
+      title: "Built on word of mouth",
+      text: "From our office in Parel, referrals from one family to the next grow the firm across South Mumbai, helping clients buy, sell and rent homes and shops.",
+    },
+    {
+      year: "Partners",
+      title: "Working with leading developers",
+      text: "Direct relationships with developers such as Godrej, Lodha, Rustomjee, Kalpataru, Piramal and Birla give our clients access to new projects at launch.",
+    },
+    {
+      year: "Family",
+      title: "The next generation",
+      text: "Directors Sanjay Dilip Parmar and Ankit Dilip Parmar lead sales, marketing and client campaigns alongside the founder, adding commercial, investment and NRI advisory.",
+    },
+    {
+      year: "MahaRERA",
+      title: "Registered and compliant",
+      text: "Parmar Properties is a MahaRERA-registered real estate agent (A51900018442), and every listing we show carries its project's RERA number.",
+    },
+    {
+      year: "Today",
+      title: "5,124+ families and counting",
+      text: "1,289+ residential and 328+ commercial deals later, the same values guide every conversation, now with a full online catalogue of verified projects.",
+    },
+  ] as JourneyMilestone[],
 };

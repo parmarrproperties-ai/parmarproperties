@@ -105,7 +105,7 @@ export function LoginForm() {
               id="email"
               type="email"
               autoComplete="email"
-              placeholder="you@parmarproperties.com"
+              placeholder="you@parmarproperties.in"
               aria-invalid={Boolean(form.formState.errors.email)}
               {...form.register("email")}
             />

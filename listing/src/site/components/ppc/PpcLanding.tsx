@@ -7,8 +7,8 @@ import type { Property } from '@/site/types/property';
 import { EnquiryForm as SharedForm } from './shared';
 import { withOnwards } from '@/site/lib/price';
 
-const PHONE_DISPLAY = '+91 (022) 6666 9733';
-const PHONE_TEL = 'tel:+912266669733';
+const PHONE_DISPLAY = '+91 93222 32899';
+const PHONE_TEL = 'tel:+919322232899';
 const PLACEHOLDER = '/placeholder.png';
 const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brick';
 const CTA = `inline-flex items-center justify-center gap-2 min-h-12 px-8 bg-brick hover:bg-brickHover text-white text-sm uppercase tracking-widest font-semibold transition-colors ${FOCUS}`;

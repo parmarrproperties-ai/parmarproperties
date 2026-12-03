@@ -12,6 +12,13 @@ import { PropertyCard } from '@/site/components/property/PropertyCard';
 import { PrivateOpportunities } from '@/site/components/property/PrivateOpportunities';
 import { MarketIntelligenceSection } from '@/site/components/home/MarketIntelligenceSection';
 import { WhyParmar } from '@/site/components/home/WhyParmar';
+import {
+  BlogsBand,
+  CommercialSpotlight,
+  NewLaunchesSpotlight,
+  TopDevelopers,
+} from '@/site/components/home/HomeSpotlights';
+import type { CommercialProperty } from '@/site/data/commercials';
 import { ScrollReveal } from '@/site/components/ui/ScrollReveal';
 import { ScrollProgressBar } from '@/site/components/ui/ScrollProgressBar';
 import type { Property } from '@/site/types/property';
@@ -25,8 +32,10 @@ import {
 
 export default function HomePageClient({
   initialProperties = null,
+  initialCommercials = [],
 }: {
   initialProperties?: Property[] | null;
+  initialCommercials?: CommercialProperty[];
 }) {
   const { featuredProperties: featContent, locationSection: locContent } = HOME_PAGE_CONTENT;
   const [properties, setProperties] = React.useState<Property[]>(initialProperties ?? []);
@@ -74,8 +83,12 @@ export default function HomePageClient({
     };
   }, [initialProperties]);
 
+  // New launches have their own band above, so Featured shows the other projects
+  // (falls back to everything when every listing is a new launch).
+  const forSale = properties.filter((p) => p.listingType !== 'rental');
+  const otherProjects = forSale.filter((p) => !p.isNewLaunch);
   const featuredProperties = selectFeaturedProperties(
-    properties,
+    otherProjects.length > 0 ? otherProjects : forSale,
     featContent.maxDisplayCount || 6
   );
 
@@ -89,7 +102,10 @@ export default function HomePageClient({
         <HeroCarousel />
       </div>
 
-      {/* 2. FEATURED PROPERTIES */}
+      {/* 2. NEWLY LAUNCHED PROJECTS (highlighted, separate from other projects) */}
+      <NewLaunchesSpotlight properties={properties} />
+
+      {/* 3. FEATURED PROPERTIES (other projects) */}
       <section id={featContent.sectionId || 'properties'} className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <ScrollReveal animation="fade-up">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 pb-6 border-b border-[#CFD1CA] gap-4">
@@ -233,6 +249,12 @@ export default function HomePageClient({
         </div>
       </section>
 
+      {/* COMMERCIAL PROPERTIES (separate section) */}
+      <CommercialSpotlight commercials={initialCommercials} />
+
+      {/* TOP DEVELOPERS */}
+      <TopDevelopers properties={properties} />
+
       {/* 4. PRIVATE OPPORTUNITIES */}
       <div id="private-opportunities">
         <PrivateOpportunities minimal={true} />
@@ -247,6 +269,9 @@ export default function HomePageClient({
       <div id="market-intelligence">
         <MarketIntelligenceSection />
       </div>
+
+      {/* 7. BLOGS */}
+      <BlogsBand />
     </div>
   );
 }

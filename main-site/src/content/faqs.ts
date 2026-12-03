@@ -20,7 +20,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "Where is the Parmar Properties office?",
         answer:
-          "Our office is at 208, Peninsula Centre, Dr. S S Rao Road, Parel, Mumbai 400012. You can call us on +91 22 6666 9733 or +91 93222 32899, message us on WhatsApp, or email office@parmarproperties.in to book a meeting.",
+          "Our office is at 208, Peninsula Centre, Dr. S S Rao Road, Parel, Mumbai 400012. You can call or WhatsApp us on +91 93222 32899, or email office@parmarproperties.in to book a meeting.",
       },
       {
         question: "Which areas of Mumbai does Parmar Properties cover?",

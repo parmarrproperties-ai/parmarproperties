@@ -1,13 +1,20 @@
 'use client';
 
+import { generalEnquiryMessage, whatsappUrl } from '@/site/lib/whatsapp';
+
 /**
- * Fixed WhatsApp button, bottom right. Same design and link as the main site
- * (www.parmarproperties.in), so visitors see the same contact button on both.
+ * Fixed WhatsApp button, bottom right. Same design as the main site.
+ * On click the message is rebuilt with the page the visitor is on, so the
+ * advisor knows which project or location they were looking at.
  */
 export function FloatingWhatsApp() {
   return (
     <a
-      href="https://wa.me/919322232899?text=Hi%2C%20I%20would%20like%20to%20connect."
+      href={whatsappUrl(generalEnquiryMessage())}
+      onClick={(e) => {
+        const title = document.title.split('|')[0].trim();
+        e.currentTarget.href = whatsappUrl(generalEnquiryMessage(title, window.location.href));
+      }}
       target="_blank"
       rel="noopener noreferrer"
       className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-[80] flex items-center justify-center w-11 h-11 bg-[#25D366] text-white rounded-full shadow-lg hover:bg-[#20b858] transition-all duration-500"

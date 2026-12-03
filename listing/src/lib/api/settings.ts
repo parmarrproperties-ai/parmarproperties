@@ -149,6 +149,7 @@ export async function saveSiteBranding(
     whatsapp: input.whatsapp_number,
     currency: (await getBusinessSettings()).currency || "INR",
     social_links: {
+      facebook: input.social_links?.facebook ?? "",
       linkedin: input.social_links?.linkedin ?? "",
       instagram: input.social_links?.instagram ?? "",
       twitter: input.social_links?.x ?? "",

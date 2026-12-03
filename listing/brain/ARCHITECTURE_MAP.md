@@ -58,6 +58,12 @@ This document explains the technical mapping between **Frontend TypeScript compo
 | `images` | `property_images.url` | `TEXT[]` | One-to-many relationship |
 | `amenities` | `property_amenities` | `TEXT[]` | Many-to-many to `lookup_amenities` |
 | `description` | `description` | `TEXT` | Architectural narrative |
+| `listingType` | `listing_type` | `TEXT` | `new` / `resale` / `rental` (019). Rentals only in the Rent tab |
+| `rentPerMonth` | `rent_per_month` | `TEXT` | Shown as the price for rentals (019) |
+| `landParcel` | `land_parcel` | `TEXT` | e.g. *5.75 acres* (019) |
+| `ocReceived` / `ocDetails` | `oc_received` / `oc_details` | `BOOLEAN` / `TEXT` | OC badge; also true when status is *Ready (OC received)* (019) |
+| `youtubeUrl` | `youtube_url` | `TEXT` | Embedded on the detail page (019) |
+| `developerName` | `developer_name` | `TEXT` | Matched to `src/site/data/developers.ts` for `/developers/[slug]` |
 | `highlights` | `highlights` | `TEXT[]` | Bullet point highlights |
 | `reraId` | `rera_id` | `VARCHAR(80)` | MahaRERA Registration number |
 | `coordinates` | `latitude`, `longitude` | `NUMERIC` | Leaflet map coordinates |

@@ -45,7 +45,7 @@ const emptyDefaults: BrandingValues = {
   nav_cta_label: "TALK TO OUR ADVISORY",
   meta_title: "",
   meta_desc: "",
-  social_links: { linkedin: "", instagram: "", x: "", youtube: "" },
+  social_links: { linkedin: "", instagram: "", x: "", youtube: "", facebook: "" },
 };
 
 export function SiteBrandingForm() {
@@ -93,6 +93,7 @@ export function SiteBrandingForm() {
           instagram: branding.social_links?.instagram ?? "",
           x: branding.social_links?.x ?? "",
           youtube: branding.social_links?.youtube ?? "",
+          facebook: branding.social_links?.facebook ?? "",
         },
       });
     } catch (error) {
@@ -356,6 +357,9 @@ export function SiteBrandingForm() {
             </Field>
             <Field label="X" htmlFor="x">
               <Input id="x" {...form.register("social_links.x")} />
+            </Field>
+            <Field label="Facebook" htmlFor="facebook">
+              <Input id="facebook" {...form.register("social_links.facebook")} />
             </Field>
             <Field label="YouTube" htmlFor="youtube">
               <Input id="youtube" {...form.register("social_links.youtube")} />

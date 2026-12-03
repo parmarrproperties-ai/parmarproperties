@@ -42,7 +42,7 @@ export const ServicesPage = () => (
         <h2 className="text-[24px] md:text-[30px] tracking-[-0.03em]">Not sure where to start?</h2>
         <p className="text-[15px] leading-[1.7] text-black/70 mt-2">Tell us what you are planning and an advisor will guide you.</p>
       </div>
-      <a href={whatsappLink("Hi, I would like to talk to an expert.")} target="_blank" rel="noopener noreferrer" className={`${primaryButton} w-fit`}>
+      <a href={whatsappLink("I would like to speak with a real estate expert about my property requirement.")} target="_blank" rel="noopener noreferrer" className={`${primaryButton} w-fit`}>
         Talk to an expert <ArrowIcon size={14} />
       </a>
     </div>

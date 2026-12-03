@@ -7,6 +7,7 @@ import { fetchPublishedCommercials } from '@/site/lib/supabase/commercials';
 import { duplicatesBuyPage, locationTotal, segmentCounts } from '@/site/lib/location-segments';
 import { COMMERCIAL_CATEGORIES, RESIDENTIAL_CATEGORIES, segmentPath } from '@/lib/segments';
 import { BUDGET_BANDS, budgetPath, duplicatesBand, inBand } from '@/site/lib/budget-pages';
+import { DEVELOPERS, developerForName, developerPath } from '@/site/data/developers';
 
 export const revalidate = 3600;
 
@@ -80,6 +81,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: 'weekly' as const,
     priority: 0.7,
   }));
+  // Developer pages are listed when at least one of their projects is published.
+  const developerPages: MetadataRoute.Sitemap = DEVELOPERS.filter((d) =>
+    cards.some((p) => developerForName(p.developerName)?.slug === d.slug),
+  ).map((d) => ({
+    url: absoluteUrl(developerPath(d)),
+    changeFrequency: 'weekly' as const,
+    priority: 0.6,
+  }));
   const properties = rowsOrEmpty('properties', propertyResult ?? empty);
   const articles = rowsOrEmpty('insights_articles', articleResult ?? empty);
 
@@ -91,6 +100,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl('/locations'), changeFrequency: 'weekly', priority: 0.7 },
     { url: absoluteUrl('/market-intelligence'), changeFrequency: 'weekly', priority: 0.6 },
     { url: absoluteUrl('/about'), changeFrequency: 'monthly', priority: 0.4 },
+    { url: absoluteUrl('/developers'), changeFrequency: 'weekly', priority: 0.6 },
     ...(hasCommercials ? [{ url: absoluteUrl('/commercials'), changeFrequency: 'weekly' as const, priority: 0.6 }] : []),
   ];
 
@@ -113,6 +123,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...segmentPages,
     ...budgetPages,
+    ...developerPages,
     ...articles.map((row) => ({
       url: absoluteUrl(`/market-intelligence/${row.slug}`),
       lastModified: lastModified(row),
