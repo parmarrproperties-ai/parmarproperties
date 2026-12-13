@@ -1,6 +1,63 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/locations",
+      "destination": "/listing/locations",
+      "permanent": true
+    },
+    {
+      "source": "/locations/juhu",
+      "destination": "/listing/locations",
+      "permanent": true
+    },
+    {
+      "source": "/locations/juhu/:rest*",
+      "destination": "/listing/locations",
+      "permanent": true
+    },
+    {
+      "source": "/locations/:slug",
+      "destination": "/listing/locations/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/locations/:slug/:rest*",
+      "destination": "/listing/locations/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/properties",
+      "destination": "/listing/properties",
+      "permanent": true
+    },
+    {
+      "source": "/properties/:slug",
+      "destination": "/listing/properties/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/blog/summer-2026-events",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/what-makes-someone-pay-100-crore-for-a-home-in-south-mumbai",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/quiet-south-bombay-neighbourhoods",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/q1-2026-market-report",
+      "destination": "/blog",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/listing",
