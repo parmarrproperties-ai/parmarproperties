@@ -4,6 +4,8 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { SiteChrome } from "@/site/components/layout/SiteChrome";
+import { fetchPropertyCards } from "@/site/lib/supabase/properties";
+import { BUDGET_BANDS, duplicatesBand, inBand } from "@/site/lib/budget-pages";
 import { JsonLd } from "@/site/components/seo/JsonLd";
 import {
   ALLOW_INDEXING,
@@ -60,16 +62,19 @@ export const metadata: Metadata = {
   category: "real estate",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Footer budget links point only at budget pages that have flats (empty ones are noindex).
+  const cards = await fetchPropertyCards();
+  const budgetSlugs = BUDGET_BANDS.filter((b) => inBand(cards, b).length > 0 && !duplicatesBand(cards, b)).map((b) => b.slug);
   return (
     <html lang="en-IN" className={`${playfair.variable} ${plusJakarta.variable} ${instrumentSans.variable} scroll-smooth`}>
       <body className="min-h-screen flex flex-col bg-mineral text-ink">
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
-        <SiteChrome>{children}</SiteChrome>
+        <SiteChrome budgetSlugs={budgetSlugs}>{children}</SiteChrome>
         <Analytics />
         <SpeedInsights />
       </body>

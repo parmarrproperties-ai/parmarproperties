@@ -53,22 +53,30 @@ export default async function DevelopersPage() {
           <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {list.map((d) => {
               const n = counts.get(d.slug) ?? 0;
+              const inner = (
+                <>
+                  <DeveloperLogo developer={d} className="h-14" />
+                  <div>
+                    <h2 className="text-lg font-bold group-hover:text-[#C5282F]">{d.name}</h2>
+                    <p className="text-[11px] uppercase tracking-wider text-[#5B605F]">{d.tagline}</p>
+                    <p className="text-sm text-[#5B605F] mt-2 line-clamp-3">{d.description}</p>
+                  </div>
+                  <span className="mt-auto text-xs uppercase tracking-wider font-bold">
+                    {n > 0 ? `${n} project${n === 1 ? '' : 's'} listed →` : 'Projects on request'}
+                  </span>
+                </>
+              );
+              const card = 'group h-full flex flex-col gap-4 bg-white border border-[#CFD1CA] p-6 transition-all';
               return (
                 <li key={d.slug}>
-                  <Link
-                    href={developerPath(d)}
-                    className="group h-full flex flex-col gap-4 bg-white border border-[#CFD1CA] hover:border-[#C5282F] hover:shadow-md p-6 transition-all"
-                  >
-                    <DeveloperLogo developer={d} className="h-14" />
-                    <div>
-                      <h2 className="text-lg font-bold group-hover:text-[#C5282F]">{d.name}</h2>
-                      <p className="text-[11px] uppercase tracking-wider text-[#5B605F]">{d.tagline}</p>
-                      <p className="text-sm text-[#5B605F] mt-2 line-clamp-3">{d.description}</p>
-                    </div>
-                    <span className="mt-auto text-xs uppercase tracking-wider font-bold">
-                      {n > 0 ? `${n} project${n === 1 ? '' : 's'} listed →` : 'View profile →'}
-                    </span>
-                  </Link>
+                  {/* Only developers with a published project link to their (indexable) page. */}
+                  {n > 0 ? (
+                    <Link href={developerPath(d)} className={`${card} hover:border-[#C5282F] hover:shadow-md`}>
+                      {inner}
+                    </Link>
+                  ) : (
+                    <div className={card}>{inner}</div>
+                  )}
                 </li>
               );
             })}

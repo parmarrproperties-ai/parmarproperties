@@ -28,6 +28,17 @@
 
 ## 📜 Activity Stream
 
+### [2026-12-13 08:00] — Claude (AI) & Parmar Properties — Search Console fixes (404s and noindex links)
+- **Branch:** `claude/wonderful-pascal-4eqpl9`
+- **What Was Done:**
+  - Search Console (13 Dec): 124 not indexed; 47 x 404 (jump on 1 Dec, unpublished listings), 31 x noindex.
+  - `/properties/[slug]`: a missing listing whose slug ends with / contains a live location slug now 308-redirects to `/locations/<slug>`; otherwise 404 as before.
+  - No more internal links to empty (noindex) pages: location category list and tabs, Residential/Commercial switch, budget tabs, footer "Flats by budget" (layout computes non-empty bands), Top Developers and `/developers` cards (only developers with a published project link to their page).
+  - `docs/GSC_BROWSER_INSTRUCTIONS.md`: step-by-step for Claude in the browser (export URL lists, live tests, resubmit sitemaps, validate fixes, request indexing, report).
+- **Files Touched:** `src/app/(site)/properties/[slug]/page.tsx`, `src/app/(site)/layout.tsx`, `SiteChrome.tsx`, `Footer.tsx`, `LocationCategoryLinks.tsx`, `LocationSegmentView.tsx`, `BudgetBandView.tsx`, `HomeSpotlights.tsx`, `src/app/(site)/developers/page.tsx`, `../docs/GSC_BROWSER_INSTRUCTIONS.md`.
+- **Current State:** tsc clean, `next build` OK, no new lint errors. Tested against a mock API: removed slugs redirect to their location, unknown slugs 404, footer and developer links only to non-empty pages.
+- **Next Steps:** deploy, then run the GSC instructions and share the report.
+
 ### [2026-12-03 08:00] — Claude (AI) & Parmar Properties — Website changes: OC, land parcel, rent/resale, developers, new launches, contact fixes
 - **Branch:** `claude/wonderful-pascal-4eqpl9`
 - **What Was Done:**
