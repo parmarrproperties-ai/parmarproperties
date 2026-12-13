@@ -183,7 +183,23 @@ export interface Property extends AuditFields {
   meta_description: string | null;
   /** FK → lookup_locations (master catalog). */
   lookup_location_id: string | null;
+
+  // —— Project facts (019) ——
+  /** new = developer sale / new project, resale = secondary sale, rental = for rent. */
+  listing_type: ListingType;
+  /** Rent text for rentals, e.g. "₹6.5 Lakh / month". */
+  rent_per_month: string | null;
+  /** Land parcel size as text, e.g. "5.75 acres". */
+  land_parcel: string | null;
+  /** Occupation Certificate received (shows the OC badge). */
+  oc_received: boolean;
+  /** Optional OC note, e.g. "Towers A & B, 2024". */
+  oc_details: string | null;
+  /** YouTube video (walkthrough) for the project page. */
+  youtube_url: string | null;
 }
+
+export type ListingType = "new" | "resale" | "rental";
 
 export interface PropertyImage extends AuditFields {
   id: string;

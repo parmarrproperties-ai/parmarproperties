@@ -1,6 +1,7 @@
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { whatsappLink } from "@/seo/site";
 
-const WHATSAPP_SERVICES = "https://wa.me/919322232899?text=Hi%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services.";
+const WHATSAPP_SERVICES = whatsappLink("I would like to know more about your real estate advisory services.");
 
 export type ServicePanelProps = {
   imageUrl: string;

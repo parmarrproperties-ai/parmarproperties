@@ -31,6 +31,12 @@ Website forms now post to `POST /api/leads`, which calls the rate-limited `submi
 
 Full list of the design-review fixes and owner steps: `docs/design/implementation-plan.md`.
 
+## 1c. Migration 019 (added 2026-12-03): project facts
+
+Run `supabase/migrations/019_project_facts_and_contact.sql`, then (optional) `supabase/seed_2026_12_projects.sql`.
+Until 019 runs, **saving a property in the admin fails** (unknown columns `listing_type`, `land_parcel`, `oc_received`, ...).
+The public site keeps working: the card query falls back to `*` when the new columns are missing.
+
 ## 2. Two Supabase projects exist. Do not mix them
 
 - The original team project and a separate project used for the audit work. **No project URL or key is committed.** Each developer's `.env.local` (in `Frontend/` and `backend/`, git-ignored) decides which project their apps use.

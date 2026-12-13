@@ -13,7 +13,10 @@ export type MumbaiLocality =
 
 export type PropertyType = 'Penthouse' | 'Apartment' | 'Sea-Facing Apartment' | 'Duplex' | 'Sky Villa' | 'Luxury Estate';
 
-export type PropertyCategory = 'buy' | 'new-launches' | 'luxury-collection';
+export type PropertyCategory = 'buy' | 'new-launches' | 'luxury-collection' | 'resale' | 'rent';
+
+/** new = developer sale, resale = secondary sale, rental = for rent. */
+export type ListingType = 'new' | 'resale' | 'rental';
 
 export interface PropertyLayoutVariant {
   id: string;
@@ -75,4 +78,14 @@ export interface Property {
     description: string;
     image?: string;
   }[];
+  /** Defaults to 'new' when missing (before migration 019). */
+  listingType?: ListingType;
+  /** Rent text shown for rentals, e.g. "₹6.5 Lakh / month". */
+  rentPerMonth?: string;
+  /** Project land size, e.g. "5.75 acres". */
+  landParcel?: string;
+  /** Occupation Certificate received. */
+  ocReceived?: boolean;
+  ocDetails?: string;
+  youtubeUrl?: string;
 }

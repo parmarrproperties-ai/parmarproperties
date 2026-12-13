@@ -179,6 +179,8 @@ export interface HomePageContent {
     badge: string;
     heading: string;
     paragraphs: string[];
+    /** Plain-language answer to "What are Private Opportunities?" */
+    explainer: { title: string; text: string }[];
     ctaButton: {
       text: string;
       disclaimer: string;
@@ -437,16 +439,21 @@ export const HOME_PAGE_CONTENT: HomePageContent = {
   // ==========================================================================
   privateOpportunities: {
     sectionId: "private-opportunities",
-    badge: "CONFIDENTIAL REAL ESTATE • OFF-MARKET",
+    badge: "OFF-MARKET HOMES • NOT LISTED ONLINE",
     heading: "PRIVATE OPPORTUNITIES",
     paragraphs: [
-      "Not every landmark residence in Mumbai is publicly listed.",
-      "Parmar Properties maintains a discreet, confidential registry of off-market trophy estates and private residences across Mumbai’s most exclusive enclaves.",
-      "Access is granted strictly to verified private clients under mutual non-disclosure discretion.",
+      "Private Opportunities are homes and commercial spaces that are for sale or lease but are not advertised on our website or on any property portal.",
+      "Many owners in South Mumbai prefer to sell quietly: they do not want their address, price or photos online. They share the property only with Parmar Properties, and we show it only to serious, genuine buyers.",
+      "Tell us what you are looking for. If a matching off-market property is available, a senior advisor will call you with the details.",
+    ],
+    explainer: [
+      { title: "What it is", text: "Resale flats, penthouses, bungalows and offices that owners have asked us to sell or lease privately, without public listings." },
+      { title: "Who it is for", text: "Buyers and investors with a clear requirement and budget who want first access to properties before, or instead of, the open market." },
+      { title: "How it works", text: "Share your requirement. We match it with our private list, call you, and arrange a discreet site visit. Owner details are shared only once you are seriously interested." },
     ],
     ctaButton: {
-      text: "REQUEST ACCESS",
-      disclaimer: "Strict mutual non-disclosure required",
+      text: "SHARE MY REQUIREMENT",
+      disclaimer: "No fee to enquire. Your details stay confidential.",
       _uiVisual: "Red solid CTA button with shield icon on right side",
     },
     // The 3-step OTP Verification Modal that opens when clicking 'REQUEST ACCESS'

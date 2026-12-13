@@ -21,8 +21,8 @@ export const BUSINESS = {
   name: SITE_NAME,
   legalName: 'Parmar Properties',
   foundingDate: '1981',
-  telephone: '+91-22-6666-9733',
-  email: 'contact@parmarproperties.com',
+  telephone: '+91-93222-32899',
+  email: 'office@parmarproperties.in',
   reraNumber: 'A51900018442',
   streetAddress: 'Peninsula Center, 208, Doctor SS Rao Marg, Parel',
   locality: 'Mumbai',
@@ -30,6 +30,12 @@ export const BUSINESS = {
   postalCode: '400012',
   country: 'IN',
   openingHours: 'Mo-Su 10:00-18:30',
+  sameAs: [
+    'https://www.facebook.com/people/Parmar-Properties/61556751864965/',
+    'https://www.instagram.com/parmar_properties',
+    'https://www.youtube.com/@parmarpropertiesofficial',
+    'https://www.linkedin.com/company/parmar-properties-and-infrastructure-pvt-ltd/',
+  ],
 } as const;
 
 /** Stable ids that other JSON-LD nodes point at. */
@@ -136,6 +142,7 @@ export function organizationJsonLd() {
     telephone: BUSINESS.telephone,
     email: BUSINESS.email,
     openingHours: BUSINESS.openingHours,
+    sameAs: [...BUSINESS.sameAs],
     address: {
       '@type': 'PostalAddress',
       streetAddress: BUSINESS.streetAddress,

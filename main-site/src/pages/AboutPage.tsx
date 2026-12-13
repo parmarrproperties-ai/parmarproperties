@@ -2,6 +2,7 @@ import { useEffect, useState, useRef} from"react";
 import { Header} from"@/sections/Header/index";
 import { Footer} from"@/sections/Footer/index";
 import { ScrollReveal} from"@/components/ScrollReveal";
+import { JourneyTimeline } from "@/components/JourneyTimeline";
 import { ScrollScrubRevealText} from"@/components/ScrollScrubRevealText";
 import { SplitTextReveal} from"@/components/SplitTextReveal";
 import { brand} from"@/content/content";
@@ -424,6 +425,9 @@ export const AboutPage = () => {
  </ScrollReveal>
  </div>
  </section>
+
+ {/* Parmar Properties Journey */}
+ <JourneyTimeline />
 
  {/* 6. Philosophy Quote */}
  <section className="bg-[#f3f1ed] py-12 md:py-16 px-6 md:px-16 text-center border-b border-black/5">

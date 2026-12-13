@@ -2,6 +2,7 @@ import { BUDGET_BANDS, budgetPath } from '@/site/lib/budget-pages';
 import React from 'react';
 import Link from 'next/link';
 import { ExternalLink, ShieldCheck, Phone, Mail, MapPin } from 'lucide-react';
+import { SocialLinks } from '@/site/components/ui/SocialIcons';
 
 export const Footer: React.FC = () => {
   return (
@@ -56,11 +57,19 @@ export const Footer: React.FC = () => {
             <span className="text-[#33383D] select-none">&bull;</span>
             <Link href="/properties?tab=luxury-collection" className="hover:text-[#C5282F] transition-colors">Luxury Collection</Link>
             <span className="text-[#33383D] select-none">&bull;</span>
+            <Link href="/properties?tab=resale" className="hover:text-[#C5282F] transition-colors">Resale</Link>
+            <span className="text-[#33383D] select-none">&bull;</span>
+            <Link href="/properties?tab=rent" className="hover:text-[#C5282F] transition-colors">Rent</Link>
+            <span className="text-[#33383D] select-none">&bull;</span>
             <Link href="/commercials" className="hover:text-[#C5282F] transition-colors">Commercials</Link>
             <span className="text-[#33383D] select-none">&bull;</span>
             <Link href="/locations" className="hover:text-[#C5282F] transition-colors">Locations</Link>
             <span className="text-[#33383D] select-none">&bull;</span>
+            <Link href="/developers" className="hover:text-[#C5282F] transition-colors">Developers</Link>
+            <span className="text-[#33383D] select-none">&bull;</span>
             <Link href="/market-intelligence" className="hover:text-[#C5282F] transition-colors">Insights</Link>
+            <span className="text-[#33383D] select-none">&bull;</span>
+            <a href="https://www.parmarproperties.in/blog" className="hover:text-[#C5282F] transition-colors">Blogs</a>
           </nav>
         </div>
 
@@ -96,20 +105,26 @@ export const Footer: React.FC = () => {
             </h4>
             <div className="flex flex-col md:items-end gap-1">
               <a
-                href="tel:+912266669733"
+                href="tel:+919322232899"
                 className="hover:text-white transition-colors font-semibold text-sm text-white"
               >
-                +91 (022) 6666 9733
+                +91 93222 32899
               </a>
               <a
-                href="mailto:contact@parmarproperties.com"
+                href="mailto:office@parmarproperties.in"
                 className="hover:text-white transition-colors text-xs text-[#CFD1CA] flex items-center gap-1.5"
               >
                 <Mail className="w-3 h-3 text-[#C5282F]" />
-                <span>contact@parmarproperties.com</span>
+                <span>office@parmarproperties.in</span>
               </a>
             </div>
           </div>
+        </div>
+
+        {/* Social media */}
+        <div className="py-5 border-b border-[#23272A] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <span className="uppercase tracking-[0.2em] text-[11px] text-white/40">Follow Parmar Properties</span>
+          <SocialLinks className="text-[#CFD1CA]" iconClassName="w-4 h-4" />
         </div>
 
         {/* 4. Bottom Copyright & Legal Links */}

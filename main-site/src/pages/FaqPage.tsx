@@ -59,7 +59,7 @@ export const FaqPage = () => (
           Our advisors are happy to help. Read our <Link to="/blog" className="underline underline-offset-2">buyer guides</Link>,
           explore our <Link to="/services" className="underline underline-offset-2">services</Link>, or ask us directly.
         </p>
-        <a href={whatsappLink("Hi, I have a question about property in South Mumbai.")} target="_blank" rel="noopener noreferrer" className={`${primaryButton} w-fit`}>
+        <a href={whatsappLink("I have a question about buying or selling property in South Mumbai.")} target="_blank" rel="noopener noreferrer" className={`${primaryButton} w-fit`}>
           Ask on WhatsApp <ArrowIcon size={14} />
         </a>
       </div>

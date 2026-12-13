@@ -86,9 +86,6 @@ export const Footer = () => {
 
               {/* Numbers */}
               <div className="flex flex-col gap-4">
-                <a href="tel:+912266669733" className="text-white/80 hover:text-white transition-colors text-[15px] font-medium flex items-center gap-2">
-                  <Phone size={16} /> +91 22 6666 9733 (office)
-                </a>
                 <a href="tel:+919322232899" className="text-white/80 hover:text-white transition-colors text-[15px] font-medium flex items-center gap-2">
                   <Phone size={16} /> +91 9322232899
                 </a>

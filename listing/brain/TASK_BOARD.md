@@ -22,6 +22,14 @@
 
 ### 2. To Do (Upcoming Tasks) 📋
 
+#### Website changes (2026-12-03)
+- [x] OC badge, land parcel, amenities on every listing; Resale + Rent tabs; header Locations dropdown; Top Developers + developer pages; Newly Launched band; Commercial block; Blogs links; social icons; Journey (main site); contact number/email; WhatsApp messages; Private Opportunities explained.
+- [ ] Run migration 019 + `seed_2026_12_projects.sql` in Supabase (admin saves fail until 019 runs).
+- [ ] Complete and publish the 5 new draft projects (photos, configurations, prices, RERA QR).
+- [ ] Confirm Kalpataru Oceana OC and Godrej Avenue Eleven land parcel.
+- [ ] Add YouTube links, rental and resale listings; publish Byculla/Tardeo location pages with content.
+- [ ] Owner: real years for the Journey milestones; real OTP (none exists; Private Opportunities no longer pretends).
+
 - [ ] Switch Vercel to ONE project for the merged app (Root Directory = repo root), then delete the `parmar-admin` project; add `/admin/**` to Supabase redirect URLs; smoke-test the admin (sign in, edit a property, upload an image).
 - [ ] Optional: tidy ESLint for `src/site` (it was never linted) and re-check the 1 to 2px paragraph line-height difference left by the Tailwind 4 upgrade.
 

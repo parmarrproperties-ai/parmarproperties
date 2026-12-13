@@ -28,7 +28,17 @@ import {
   Check,
   IndianRupee,
   QrCode,
+  LandPlot,
+  CirclePlay,
+  MessageCircle,
+  Building2,
 } from 'lucide-react';
+import { OcBadge, ListingTypeBadge } from '@/site/components/property/OcBadge';
+import { developerForName, developerPath } from '@/site/data/developers';
+import { projectEnquiryMessage, whatsappUrl } from '@/site/lib/whatsapp';
+import { YOUTUBE_CHANNEL_URL } from '@/site/data/content/common.content';
+import { youtubeEmbedUrl } from '@/site/lib/youtube';
+import { absoluteUrl } from '@/site/lib/seo';
 import { Property } from '@/site/types/property';
 import { PropertyCard } from '@/site/components/property/PropertyCard';
 import { ScrollReveal } from '@/site/components/ui/ScrollReveal';
@@ -52,6 +62,14 @@ export const PropertyDetailClient: React.FC<PropertyDetailClientProps> = ({
   property,
   similarProperties = [],
 }) => {
+  const developer = developerForName(property.developerName);
+  const videoEmbed = youtubeEmbedUrl(property.youtubeUrl);
+  const enquiryMessage = projectEnquiryMessage({
+    title: property.title,
+    location: property.subLocation || property.location,
+    configuration: property.bhk || undefined,
+    url: absoluteUrl(`/properties/${property.slug}`),
+  });
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const [activeFloorPlan, setActiveFloorPlan] = useState(0);
@@ -258,14 +276,20 @@ export const PropertyDetailClient: React.FC<PropertyDetailClientProps> = ({
             <MapPin className="w-4 h-4 text-[#C5282F]" />
             <span className="font-medium">{property.subLocation}</span>
           </div>
+          {property.ocReceived || property.isNewLaunch || property.listingType === 'resale' || property.listingType === 'rental' ? (
+            <div className="flex flex-wrap items-center gap-2 mt-3">
+              <ListingTypeBadge listingType={property.listingType} isNewLaunch={property.isNewLaunch} />
+              {property.ocReceived ? <OcBadge details={property.ocDetails} size="lg" /> : null}
+            </div>
+          ) : null}
         </div>
 
         <div className="lg:text-right">
           <span className="text-xs uppercase tracking-wider text-[#5B605F] block font-medium mb-0.5">
-            Starting Price
+            {property.listingType === 'rental' ? 'Monthly Rent' : 'Starting Price'}
           </span>
           <span className="font-sans text-xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[#C5282F]">
-            {withOnwards(property.priceFormatted)}
+            {property.listingType === 'rental' ? property.priceFormatted : withOnwards(property.priceFormatted)}
           </span>
         </div>
       </div>
@@ -461,6 +485,44 @@ export const PropertyDetailClient: React.FC<PropertyDetailClientProps> = ({
                   ))}
                 </div>
               )}
+
+              {/* Project facts: land parcel, OC, possession, developer */}
+              <dl className="pt-4 border-t border-[#CFD1CA] grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div>
+                  <dt className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] font-semibold text-[#5B605F] mb-1">
+                    <LandPlot className="w-3.5 h-3.5 text-[#C5282F]" aria-hidden="true" /> Land Parcel
+                  </dt>
+                  <dd className="text-sm font-bold text-[#15181A]">{property.landParcel || 'On request'}</dd>
+                </div>
+                <div>
+                  <dt className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] font-semibold text-[#5B605F] mb-1">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#C5282F]" aria-hidden="true" /> Occupation Certificate
+                  </dt>
+                  <dd className="text-sm font-bold text-[#15181A]">
+                    {property.ocReceived ? `Received${property.ocDetails ? ` (${property.ocDetails})` : ''}` : 'Not yet received'}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] font-semibold text-[#5B605F] mb-1">
+                    <Calendar className="w-3.5 h-3.5 text-[#C5282F]" aria-hidden="true" /> Possession
+                  </dt>
+                  <dd className="text-sm font-bold text-[#15181A]">{property.possessionDate || property.possession}</dd>
+                </div>
+                <div>
+                  <dt className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] font-semibold text-[#5B605F] mb-1">
+                    <Building2 className="w-3.5 h-3.5 text-[#C5282F]" aria-hidden="true" /> Developer
+                  </dt>
+                  <dd className="text-sm font-bold text-[#15181A]">
+                    {developer ? (
+                      <Link href={developerPath(developer)} className="hover:text-[#C5282F] underline underline-offset-2">
+                        {property.developerName || developer.name}
+                      </Link>
+                    ) : (
+                      property.developerName || 'On request'
+                    )}
+                  </dd>
+                </div>
+              </dl>
 
               <div className="pt-4 border-t border-[#CFD1CA]">
                 <h3 className="text-xs uppercase tracking-widest font-semibold text-[#15181A] mb-4">
@@ -682,7 +744,7 @@ export const PropertyDetailClient: React.FC<PropertyDetailClientProps> = ({
 
           {/* Beautified Amenities Section */}
           <ScrollReveal animation="fade-up" delay={150}>
-            <div className={`bg-[#F7F7F4] border border-[#CFD1CA] p-6 sm:p-8 ${(property.amenities || []).length === 0 ? 'hidden' : ''}`}>
+            <div className="bg-[#F7F7F4] border border-[#CFD1CA] p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 border-b border-[#CFD1CA] pb-4">
                 <div>
                   <span className="text-[10px] uppercase tracking-[0.25em] font-semibold text-[#C5282F] block mb-1">
@@ -693,9 +755,18 @@ export const PropertyDetailClient: React.FC<PropertyDetailClientProps> = ({
                   </h2>
                 </div>
                 <span className="text-xs font-semibold text-[#5B605F] uppercase tracking-wider">
-                  {(property.amenities || []).length} Curated Offerings
+                  {(property.amenities || []).length > 0 ? `${property.amenities.length} Amenities` : ''}
                 </span>
               </div>
+
+              {(property.amenities || []).length === 0 ? (
+                <p className="text-sm text-[#5B605F]">
+                  The full amenities list for {property.title} is available on request.{' '}
+                  <a href={whatsappUrl(enquiryMessage)} target="_blank" rel="noopener noreferrer" className="text-[#C5282F] font-semibold underline underline-offset-2">
+                    Ask on WhatsApp
+                  </a>
+                </p>
+              ) : null}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {(property.amenities || []).map((amenity, idx) => (
@@ -717,6 +788,42 @@ export const PropertyDetailClient: React.FC<PropertyDetailClientProps> = ({
                   </div>
                 ))}
               </div>
+            </div>
+          </ScrollReveal>
+
+          {/* Project video (YouTube) */}
+          <ScrollReveal animation="fade-up" delay={150}>
+            <div className="bg-[#F7F7F4] border border-[#CFD1CA] p-6 sm:p-8">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 border-b border-[#CFD1CA] pb-4">
+                <h2 className="font-sans text-2xl sm:text-3xl font-bold tracking-tight text-[#15181A] flex items-center gap-2.5">
+                  <CirclePlay className="w-6 h-6 text-[#C5282F]" aria-hidden="true" />
+                  Project Video
+                </h2>
+                <a href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold uppercase tracking-wider text-[#C5282F] hover:underline">
+                  More on our YouTube channel
+                </a>
+              </div>
+              {videoEmbed ? (
+                <div className="relative w-full aspect-video bg-black">
+                  <iframe
+                    src={videoEmbed}
+                    title={`${property.title} video`}
+                    loading="lazy"
+                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                    className="absolute inset-0 w-full h-full border-0"
+                  />
+                </div>
+              ) : (
+                <p className="text-sm text-[#5B605F]">
+                  Watch site visits, walkthroughs and market updates from Parmar Properties on{' '}
+                  <a href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener noreferrer" className="text-[#C5282F] font-semibold underline underline-offset-2">
+                    YouTube
+                  </a>
+                  .
+                </p>
+              )}
             </div>
           </ScrollReveal>
 
@@ -872,11 +979,21 @@ export const PropertyDetailClient: React.FC<PropertyDetailClientProps> = ({
               </form>
             )}
 
+            <a
+              href={whatsappUrl(enquiryMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-3 bg-[#25D366] hover:bg-[#1EB257] text-white text-xs uppercase tracking-widest font-semibold transition-colors flex items-center justify-center gap-2"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Enquire on WhatsApp</span>
+            </a>
+
             <div className="pt-4 border-t border-[#CFD1CA] space-y-2 text-xs text-[#5B605F]">
               <div className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-[#C5282F]" />
-                <a href="tel:+912266669733" className="hover:text-[#15181A] font-medium">
-                  +91 (022) 6666 9733
+                <a href="tel:+919322232899" className="hover:text-[#15181A] font-medium">
+                  +91 93222 32899
                 </a>
               </div>
               <div className="flex items-center gap-2 text-[11px]">
@@ -900,21 +1017,27 @@ export const PropertyDetailClient: React.FC<PropertyDetailClientProps> = ({
                 Developer Overview
               </h2>
             </div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#15181A] bg-[#EDEEE9] px-3.5 py-1.5 border border-[#CFD1CA]">
-              <ShieldCheck className="w-4 h-4 text-[#C5282F]" />
-              <span>{property.developerName || 'Verified Tier-1 Developer'}</span>
-            </div>
+            {developer ? (
+              <Link
+                href={developerPath(developer)}
+                className="flex items-center gap-2 text-xs font-semibold text-[#15181A] bg-[#EDEEE9] hover:border-[#C5282F] px-3.5 py-1.5 border border-[#CFD1CA]"
+              >
+                <ShieldCheck className="w-4 h-4 text-[#C5282F]" />
+                <span>All {developer.name} projects</span>
+              </Link>
+            ) : property.developerName ? (
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#15181A] bg-[#EDEEE9] px-3.5 py-1.5 border border-[#CFD1CA]">
+                <ShieldCheck className="w-4 h-4 text-[#C5282F]" />
+                <span>{property.developerName}</span>
+              </div>
+            ) : null}
           </div>
           <div className="space-y-4 text-sm sm:text-base text-[#5B605F] leading-relaxed font-sans">
+            {/* Only real information: the admin's developer overview, else our short profile. */}
             <p>
               {property.developerDescription ||
-                "Crafted by one of Mumbai's most reputed architectural conglomerates, renowned for engineering excellence, timely structural handovers, and bespoke luxury benchmarks across prime micro-markets. Every development embodies earthquake-resistant RCC frameworks, IGBC green building certifications, and master-crafted spatial aesthetics designed for generations."}
-            </p>
-            <p>
-              With an unwavering commitment to statutory compliance and transparency under MahaRERA governance, the group guarantees uncompromised quality standards from foundational excavation to final finishing touches. Every residence reflects thoughtful layout optimization, expansive natural illumination, and premium structural integrity.
-            </p>
-            <p>
-              Dedicated to delivering sustainable urban landmarks, our development footprint integrates eco-conscious construction practices, advanced water management systems, and curated open-air wellness hubs, crafting sanctuaries where discerning families thrive for decades to come.
+                developer?.description ||
+                `${property.title} is developed by ${property.developerName || 'a MahaRERA-registered developer'}. Ask our advisors for the developer's track record and delivered projects.`}
             </p>
           </div>
         </div>

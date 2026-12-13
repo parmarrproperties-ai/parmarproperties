@@ -193,6 +193,12 @@ function toFormValues(property?: Property): DefaultValues<PropertyValues> {
     meta_title: property?.meta_title ?? "",
     meta_description: property?.meta_description ?? "",
     location_id: property?.location_id ?? "",
+    listing_type: property?.listing_type ?? "new",
+    rent_per_month: property?.rent_per_month ?? "",
+    land_parcel: property?.land_parcel ?? "",
+    oc_received: property?.oc_received ?? false,
+    oc_details: property?.oc_details ?? "",
+    youtube_url: property?.youtube_url ?? "",
   };
 }
 
@@ -906,6 +912,129 @@ export function PropertyForm({ property, onSaved }: PropertyFormProps) {
               </Select>
             </Field>
           </FieldGrid>
+        </CardContent>
+      </Card>
+
+      {/* —— Project facts (migration 019) —— */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Project Facts</CardTitle>
+          <CardDescription>
+            Listing type (new, resale or rental), land parcel, Occupation
+            Certificate and walkthrough video. Shown on cards and the Detail page.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <FieldGrid>
+            <Field
+              label="Listing type"
+              hint="Resale and Rental listings get their own tabs on the site."
+              error={errors.listing_type?.message}
+            >
+              <Select
+                value={form.watch("listing_type") || "new"}
+                onValueChange={(value) =>
+                  form.setValue("listing_type", value as "new" | "resale" | "rental", {
+                    shouldDirty: true,
+                    shouldValidate: true,
+                  })
+                }
+              >
+                <SelectTrigger aria-label="Listing type">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="new">New / developer sale</SelectItem>
+                  <SelectItem value="resale">Resale</SelectItem>
+                  <SelectItem value="rental">Rental</SelectItem>
+                </SelectContent>
+              </Select>
+            </Field>
+
+            {form.watch("listing_type") === "rental" ? (
+              <Field
+                label="Rent per month"
+                htmlFor="rent_per_month"
+                hint="Shown instead of the sale price, e.g. “₹6.5 Lakh / month”."
+                error={errors.rent_per_month?.message}
+              >
+                <Input
+                  id="rent_per_month"
+                  placeholder="₹6.5 Lakh / month"
+                  {...form.register("rent_per_month")}
+                />
+              </Field>
+            ) : (
+              <Field
+                label="Land parcel"
+                htmlFor="land_parcel"
+                hint="Total project land, e.g. “5.75 acres”."
+                error={errors.land_parcel?.message}
+              >
+                <Input
+                  id="land_parcel"
+                  placeholder="2.5 acres"
+                  {...form.register("land_parcel")}
+                />
+              </Field>
+            )}
+          </FieldGrid>
+
+          {form.watch("listing_type") === "rental" ? (
+            <Field
+              label="Land parcel"
+              htmlFor="land_parcel_rental"
+              hint="Optional for rentals."
+              error={errors.land_parcel?.message}
+            >
+              <Input
+                id="land_parcel_rental"
+                placeholder="2.5 acres"
+                {...form.register("land_parcel")}
+              />
+            </Field>
+          ) : null}
+
+          <FieldGrid>
+            <ToggleField
+              label="OC received"
+              description="Shows the Occupation Certificate badge on the card and Detail page."
+              control={
+                <Switch
+                  checked={form.watch("oc_received") ?? false}
+                  onCheckedChange={(checked) =>
+                    form.setValue("oc_received", checked, { shouldDirty: true })
+                  }
+                />
+              }
+            />
+            <Field
+              label="OC details"
+              htmlFor="oc_details"
+              hint="Optional, e.g. “Towers A & B (2024)”."
+              error={errors.oc_details?.message}
+            >
+              <Input
+                id="oc_details"
+                placeholder="Towers A & B (2024)"
+                {...form.register("oc_details")}
+              />
+            </Field>
+          </FieldGrid>
+
+          <Field
+            label="YouTube video"
+            htmlFor="youtube_url"
+            hint="Walkthrough or project film. Embedded on the Detail page."
+            error={errors.youtube_url?.message}
+          >
+            <Input
+              id="youtube_url"
+              placeholder="https://www.youtube.com/watch?v=..."
+              aria-invalid={Boolean(errors.youtube_url)}
+              {...form.register("youtube_url")}
+            />
+          </Field>
         </CardContent>
       </Card>
 

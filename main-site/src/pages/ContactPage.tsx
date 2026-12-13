@@ -31,7 +31,7 @@ export const ContactPage = () => {
           </p>
 
           <div className="flex flex-wrap gap-3">
-            <a href={whatsappLink("Hi, I would like to schedule a consultation.")} target="_blank" rel="noopener noreferrer" className={primaryButton}>
+            <a href={whatsappLink("I would like to schedule a consultation with a property advisor.")} target="_blank" rel="noopener noreferrer" className={primaryButton}>
               Chat on WhatsApp <ArrowIcon size={14} />
             </a>
             <a href={telHref(site.officePhone)} className={secondaryButton}>
@@ -58,7 +58,7 @@ export const ContactPage = () => {
             <div>
               <dt className="text-xs font-semibold uppercase tracking-[0.15em] text-black/40 mb-2">Phone</dt>
               <dd className="flex flex-col gap-1 text-[16px]">
-                <a href={telHref(site.officePhone)} className="hover:underline">{displayPhone(site.officePhone)} (office)</a>
+                <a href={telHref(site.officePhone)} className="hover:underline">{displayPhone(site.officePhone)} (call / WhatsApp)</a>
                 {site.phones.map((p) => (
                   <a key={p} href={telHref(p)} className="hover:underline">{displayPhone(p)}</a>
                 ))}

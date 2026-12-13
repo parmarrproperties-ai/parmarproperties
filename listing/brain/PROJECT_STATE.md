@@ -3,7 +3,7 @@
 > **Last Updated:** October 18, 2026 (South Mumbai import: 100 listings published; design-review fixes merged in PR #1; migrations 016-017 applied on project `khrxatoccwoacgzsxsry`)  
 > **Layout (2026-10-13):** ONE Next.js 16 app at the repo root: public site `(site)` + admin `/admin` `(admin)`. Sections below that say `/backend` or `/Frontend` describe the same code in its old folders (see the path note in `AGENTS.md`).
 > **Status:** Backend Admin Complete | Frontend UI Complete | Home CMS sections wired (Locations/Hero/Why/Insights) | RLS publication_status migration authored (010, not yet applied)  
-> 🛑 **Before you code, read [`READ_FIRST.md`](./READ_FIRST.md)** (migrations 012-015 are required).  
+> 🛑 **Before you code, read [`READ_FIRST.md`](./READ_FIRST.md)** (migrations 012-015 are required; **019 added 2026-12-03, not yet applied**).  
 > **Repository:** `https://github.com/Sayli-02/Parmar-properties-listing2.git`  
 > **Main Branch Commit:** `87c5d1f` (*Complete backend admin CMS*)
 

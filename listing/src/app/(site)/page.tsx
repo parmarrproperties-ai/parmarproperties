@@ -1,5 +1,6 @@
 import HomePageClient from '@/site/components/home/HomePageClient';
 import { fetchPropertyCards } from '@/site/lib/supabase/properties';
+import { fetchPublishedCommercials } from '@/site/lib/supabase/commercials';
 import { SITE_NAME, pageMetadata } from '@/site/lib/seo';
 
 // Supabase fetches are cached by Next; without this a publish/edit/unpublish never shows.
@@ -15,6 +16,6 @@ export const metadata = pageMetadata({
 
 export default async function HomePage() {
   // Fetched on the server so featured cards and their cover images ship with the HTML.
-  const properties = await fetchPropertyCards();
-  return <HomePageClient initialProperties={properties} />;
+  const [properties, commercials] = await Promise.all([fetchPropertyCards(), fetchPublishedCommercials()]);
+  return <HomePageClient initialProperties={properties} initialCommercials={commercials} />;
 }

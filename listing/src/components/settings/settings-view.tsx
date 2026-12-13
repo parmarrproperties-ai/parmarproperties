@@ -179,7 +179,7 @@ export function SettingsView() {
                     <Input
                       id="email"
                       type="email"
-                      placeholder="sales@parmarproperties.com"
+                      placeholder="office@parmarproperties.in"
                       aria-invalid={Boolean(errors.email)}
                       {...form.register("email")}
                     />

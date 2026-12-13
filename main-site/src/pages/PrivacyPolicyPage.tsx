@@ -67,7 +67,7 @@ export const PrivacyPolicyPage = () => {
  <h2 className="text-2xl font-medium text-black mt-6 mb-2">Contact Us</h2>
  <p>
  If you have any questions about this Privacy Policy, You can contact us:<br />
- By phone number: 022 6666 9733
+ By phone number: +91 93222 32899
  </p>
  </ScrollReveal>
  </main>

@@ -45,12 +45,12 @@ export const CONTACT_CONTENT = {
     fullAddress: "Peninsula Center, 208, Doctor SS Rao Marg, Parel, Mumbai, Maharashtra 400012",
   },
   communication: {
-    landline: "+91 (022) 6666 9733",
-    phoneDisplay: "+91 (022) 6666 9733",
-    phoneCallUrl: "tel:+912266669733",
-    supportEmail: "contact@parmarproperties.com",
-    supportEmailUrl: "mailto:contact@parmarproperties.com",
-    advisoryDeskEmail: "advisory@parmarproperties.com",
+    landline: "+91 93222 32899",
+    phoneDisplay: "+91 93222 32899",
+    phoneCallUrl: "tel:+919322232899",
+    supportEmail: "office@parmarproperties.in",
+    supportEmailUrl: "mailto:office@parmarproperties.in",
+    advisoryDeskEmail: "office@parmarproperties.in",
     hoursOfOperation: "Mon - Sun: 10:00 AM - 6:30 PM IST",
   },
 };
@@ -100,8 +100,21 @@ export const FOOTER_CONTENT = {
     "Mumbai, Maharashtra 400012",
   ],
   contactHeading: "Contact",
-  contactPhone: "+91 (022) 6666 9733",
-  contactEmail: "contact@parmarproperties.com",
+  contactPhone: "+91 93222 32899",
+  contactEmail: "office@parmarproperties.in",
   copyright: `© ${new Date().getFullYear()} Parmar Properties. All rights reserved.`,
   reraFullDisclaimer: "MahaRERA Registration No. A51900018442",
 };
+
+export type SocialNetwork = 'facebook' | 'instagram' | 'youtube' | 'linkedin';
+
+/** Official Parmar Properties social profiles (same as www.parmarproperties.in). */
+export const SOCIAL_LINKS: { network: SocialNetwork; label: string; href: string }[] = [
+  { network: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/people/Parmar-Properties/61556751864965/' },
+  { network: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/parmar_properties' },
+  { network: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@parmarpropertiesofficial' },
+  { network: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/parmar-properties-and-infrastructure-pvt-ltd/' },
+];
+
+/** YouTube channel, linked from project pages and the footer. */
+export const YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/@parmarpropertiesofficial';

@@ -8,24 +8,59 @@ import React, { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { withBasePath } from '@/lib/base-path';
+import { CONSULTATION_MESSAGE, whatsappUrl } from '@/site/lib/whatsapp';
 
 const MAIN = 'https://www.parmarproperties.in';
 const INSTRUMENT: React.CSSProperties = { fontFamily: "var(--font-instrument), 'Instrument Sans', sans-serif" };
 const INTER: React.CSSProperties = { fontFamily: "'Inter', sans-serif" };
 
-const navigation = [
-  { id: 'home', label: 'Home', href: '/' },
-  { id: 'buy', label: 'Buy', href: '/properties?tab=buy' },
+/** Locations shown in the header dropdown. Each opens the catalogue filtered to that area. */
+export const HEADER_LOCATIONS = ['Worli', 'Byculla', 'Mahalaxmi', 'Lower Parel', 'Prabhadevi', 'Malabar Hill', 'Tardeo'];
+
+type NavItem = {
+  id: string;
+  label: string;
+  href: string;
+  external?: boolean;
+  children?: { label: string; href: string }[];
+};
+
+const navigation: NavItem[] = [
   { id: 'new-launches', label: 'New Launches', href: '/properties?tab=new-launches' },
-  { id: 'luxury-collection', label: 'Luxury Collection', href: '/properties?tab=luxury-collection' },
-  { id: 'commercials', label: 'Commercials', href: '/commercials' },
-  { id: 'locations', label: 'Location', href: '/locations' },
+  {
+    id: 'buy',
+    label: 'Buy',
+    href: '/properties?tab=buy',
+    children: [
+      { label: 'All properties for sale', href: '/properties?tab=buy' },
+      { label: 'New Launches', href: '/properties?tab=new-launches' },
+      { label: 'Luxury Collection', href: '/properties?tab=luxury-collection' },
+      { label: 'Resale', href: '/properties?tab=resale' },
+    ],
+  },
+  { id: 'resale', label: 'Resale', href: '/properties?tab=resale' },
+  { id: 'rent', label: 'Rent', href: '/properties?tab=rent' },
+  { id: 'commercials', label: 'Commercial', href: '/commercials' },
+  {
+    id: 'locations',
+    label: 'Locations',
+    href: '/locations',
+    children: [
+      ...HEADER_LOCATIONS.map((name) => ({
+        label: name,
+        href: `/properties?location=${encodeURIComponent(name)}`,
+      })),
+      { label: 'All locations', href: '/locations' },
+    ],
+  },
+  { id: 'developers', label: 'Developers', href: '/developers' },
+  { id: 'blogs', label: 'Blogs', href: `${MAIN}/blog`, external: true },
   { id: 'intelligence', label: 'Insights', href: '/market-intelligence' },
 ];
 
 const ctaButton = {
   label: 'Schedule Consultation',
-  href: 'https://wa.me/919322232899?text=Hi%2C%20I%20would%20like%20to%20schedule%20a%20consultation.',
+  href: whatsappUrl(CONSULTATION_MESSAGE),
 };
 
 function isLinkActive(id: string, pathname: string | null, tab: string | null): boolean {
@@ -33,14 +68,36 @@ function isLinkActive(id: string, pathname: string | null, tab: string | null): 
   if (id === 'home') return pathname === '/';
   if (pathname.startsWith('/properties')) {
     if (id === 'new-launches') return tab === 'new-launches';
-    if (id === 'luxury-collection') return tab === 'luxury-collection';
-    if (id === 'buy') return !tab || tab === 'buy';
+    if (id === 'resale') return tab === 'resale';
+    if (id === 'rent') return tab === 'rent';
+    if (id === 'buy') return !tab || tab === 'buy' || tab === 'luxury-collection';
     return false;
   }
+  if (id === 'developers') return pathname.startsWith('/developers');
   if (id === 'commercials') return pathname.startsWith('/commercials');
   if (id === 'locations') return pathname.startsWith('/locations');
   if (id === 'intelligence') return pathname.startsWith('/market-intelligence');
   return false;
+}
+
+/** Internal links use next/link; the Blogs link goes to the main site. */
+function NavLinkEl({
+  item,
+  children,
+  ...rest
+}: { item: NavItem; children: React.ReactNode } & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'href'>) {
+  if (item.external) {
+    return (
+      <a href={item.href} {...rest}>
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link href={item.href} {...rest}>
+      {children}
+    </Link>
+  );
 }
 
 function NavbarContent() {
@@ -104,7 +161,7 @@ function NavbarContent() {
             </div>
           </div>
 
-          <nav className="box-border caret-transparent gap-x-[normal] hidden text-[10px] leading-[11.5px] min-h-0 min-w-0 gap-y-[normal] no-underline ml-auto xl:gap-x-7 2xl:gap-x-12 xl:flex xl:text-[6.66667px] xl:leading-[7.66667px] xl:min-h-[auto] xl:min-w-[auto] xl:gap-y-[26.6667px]">
+          <nav className="box-border caret-transparent gap-x-[normal] hidden text-[10px] leading-[11.5px] min-h-0 min-w-0 gap-y-[normal] no-underline ml-auto xl:gap-x-5 2xl:gap-x-9 xl:flex xl:text-[6.66667px] xl:leading-[7.66667px] xl:min-h-[auto] xl:min-w-[auto] xl:gap-y-[26.6667px]">
             {navigation.map((link) => {
               const active = isLinkActive(link.id, pathname, tab);
               return (
@@ -112,10 +169,10 @@ function NavbarContent() {
                   key={link.id}
                   className="group relative uppercase items-center box-border caret-transparent gap-x-2.5 flex text-lg font-medium leading-[22.5px] min-h-0 min-w-0 gap-y-2.5 no-underline md:gap-x-[6.66667px] md:text-[13.3333px] md:leading-[16.6667px] md:min-h-[auto] md:min-w-[auto] md:gap-y-[6.66667px]"
                 >
-                  <Link
-                    href={link.href}
-                    className="block text-base font-semibold text-neutral-900 transition-colors duration-200 py-2 whitespace-nowrap"
-                    style={INSTRUMENT}
+                  <NavLinkEl
+                    item={link}
+                    className="flex items-center gap-1 text-[15px] font-semibold text-neutral-900 transition-colors duration-200 py-2 whitespace-nowrap"
+                    aria-haspopup={link.children ? 'true' : undefined}
                   >
                     <span className="relative">
                       {link.label}
@@ -125,7 +182,29 @@ function NavbarContent() {
                         }`}
                       ></span>
                     </span>
-                  </Link>
+                    {link.children ? (
+                      <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" fill="none" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    ) : null}
+                  </NavLinkEl>
+                  {link.children ? (
+                    <div className="absolute left-0 top-full pt-2 hidden group-hover:block group-focus-within:block z-[110]">
+                      <ul className="min-w-[220px] bg-white border border-neutral-200 shadow-xl py-2 normal-case">
+                        {link.children.map((child) => (
+                          <li key={child.href}>
+                            <Link
+                              href={child.href}
+                              className="block px-4 py-2 text-[14px] font-medium text-neutral-800 hover:bg-neutral-100 hover:text-[#C5282F]"
+                              style={INSTRUMENT}
+                            >
+                              {child.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
                 </div>
               );
             })}
@@ -154,16 +233,31 @@ function NavbarContent() {
         <div className="flex flex-col flex-1 gap-5 mt-2 overflow-y-auto max-h-[70vh]">
           {navigation.map((link, index) => (
             <div key={link.id} className="flex flex-col border-b border-neutral-100 last:border-0 pb-3 last:pb-0">
-              <Link
-                href={link.href}
+              <NavLinkEl
+                item={link}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className={`uppercase flex items-center justify-between text-black text-[24px] font-normal tracking-normal no-underline hover:text-black/60 transition-all duration-300 py-2 ${
+                className={`uppercase flex items-center justify-between text-black text-[22px] font-normal tracking-normal no-underline hover:text-black/60 transition-all duration-300 py-2 ${
                   isMobileMenuOpen ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
                 }`}
                 style={{ transitionDelay: `${isMobileMenuOpen ? 100 + index * 50 : 0}ms`, ...INTER }}
               >
                 <span>{link.label}</span>
-              </Link>
+              </NavLinkEl>
+              {link.id === 'locations' && link.children ? (
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {link.children.map((child) => (
+                    <Link
+                      key={child.href}
+                      href={child.href}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="px-3 py-1.5 border border-neutral-300 text-[14px] text-neutral-800 hover:border-[#C5282F] hover:text-[#C5282F]"
+                      style={INTER}
+                    >
+                      {child.label}
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
             </div>
           ))}
         </div>
