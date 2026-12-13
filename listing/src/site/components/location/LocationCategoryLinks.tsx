@@ -36,16 +36,24 @@ export function LocationCategoryLinks({
               <ul className="divide-y divide-[#CFD1CA]">
                 {group.categories.map((c) => (
                   <li key={c.slug}>
-                    <Link
-                      href={segmentPath(locationSlug, group.kind, c.slug)}
-                      className="group flex items-center justify-between py-3 text-sm font-sans text-[#15181A] hover:text-[#C5282F] transition-colors"
-                    >
-                      <span className="uppercase tracking-[0.12em] text-xs font-semibold">{c.label}</span>
-                      <span className="flex items-center gap-3 text-xs text-[#5B605F]">
-                        {groupCounts[c.slug]} {groupCounts[c.slug] === 1 ? 'listing' : 'listings'}
-                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    {/* Empty categories are noindex pages: show them, but do not link Google to them. */}
+                    {groupCounts[c.slug] > 0 ? (
+                      <Link
+                        href={segmentPath(locationSlug, group.kind, c.slug)}
+                        className="group flex items-center justify-between py-3 text-sm font-sans text-[#15181A] hover:text-[#C5282F] transition-colors"
+                      >
+                        <span className="uppercase tracking-[0.12em] text-xs font-semibold">{c.label}</span>
+                        <span className="flex items-center gap-3 text-xs text-[#5B605F]">
+                          {groupCounts[c.slug]} {groupCounts[c.slug] === 1 ? 'listing' : 'listings'}
+                          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        </span>
+                      </Link>
+                    ) : (
+                      <span className="flex items-center justify-between py-3 text-sm font-sans text-[#8E9291]">
+                        <span className="uppercase tracking-[0.12em] text-xs font-semibold">{c.label}</span>
+                        <span className="text-xs">Coming soon</span>
                       </span>
-                    </Link>
+                    )}
                   </li>
                 ))}
               </ul>

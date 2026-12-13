@@ -43,6 +43,16 @@ export function BudgetBandView({
         <div className="flex flex-wrap gap-2 mb-10 pb-6 border-b border-[#CFD1CA]" role="tablist" aria-label="Budget">
           {BUDGET_BANDS.map((b) => {
             const active = b.slug === band.slug;
+            if (!active && !counts[b.slug]) {
+              return (
+                <span
+                  key={b.slug}
+                  className="px-4 py-2 text-xs uppercase tracking-[0.12em] font-semibold font-sans border border-[#CFD1CA] bg-white text-[#8E9291] cursor-default"
+                >
+                  {b.label} <span className="opacity-70 ml-1">0</span>
+                </span>
+              );
+            }
             return (
               <Link
                 key={b.slug}

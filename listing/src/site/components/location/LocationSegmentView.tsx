@@ -75,6 +75,16 @@ export function LocationSegmentView({
         <div className="flex flex-wrap gap-3 mb-4" role="tablist" aria-label="Property type">
           {(['residential', 'commercial'] as SegmentKind[]).map((k) => {
             const active = k === kind;
+            if (!active && kindTotal(counts, k) === 0) {
+              return (
+                <span
+                  key={k}
+                  className="px-5 py-2.5 text-xs uppercase tracking-[0.15em] font-semibold font-sans border bg-[#F7F7F4] text-[#8E9291] border-[#CFD1CA] cursor-default"
+                >
+                  {KIND_LABEL[k]} <span className="opacity-60 ml-1">0</span>
+                </span>
+              );
+            }
             return (
               <Link
                 key={k}
@@ -97,6 +107,17 @@ export function LocationSegmentView({
         <div className="flex flex-wrap gap-2 mb-10 pb-6 border-b border-[#CFD1CA]" role="tablist" aria-label={`${KIND_LABEL[kind]} categories`}>
           {categories.map((c) => {
             const active = c.slug === category;
+            if (!active && !categoryCounts[c.slug]) {
+              // Empty category = noindex page: shown, not linked.
+              return (
+                <span
+                  key={c.slug}
+                  className="px-4 py-2 text-xs uppercase tracking-[0.12em] font-semibold font-sans border border-[#CFD1CA] bg-white text-[#8E9291] cursor-default"
+                >
+                  {c.label} <span className="opacity-70 ml-1">0</span>
+                </span>
+              );
+            }
             return (
               <Link
                 key={c.slug}
@@ -126,12 +147,14 @@ export function LocationSegmentView({
               opportunities that are not yet public.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
-              <Link
-                href={segmentPath(location.slug, otherKind, firstFilledCategory(counts, otherKind))}
-                className="px-5 py-2.5 bg-[#C5282F] hover:bg-[#A31D23] text-white text-xs uppercase tracking-[0.12em] font-semibold font-sans transition-colors"
-              >
-                View {KIND_LABEL[otherKind]} in {location.name}
-              </Link>
+              {kindTotal(counts, otherKind) > 0 ? (
+                <Link
+                  href={segmentPath(location.slug, otherKind, firstFilledCategory(counts, otherKind))}
+                  className="px-5 py-2.5 bg-[#C5282F] hover:bg-[#A31D23] text-white text-xs uppercase tracking-[0.12em] font-semibold font-sans transition-colors"
+                >
+                  View {KIND_LABEL[otherKind]} in {location.name}
+                </Link>
+              ) : null}
               <Link
                 href="/locations"
                 className="px-5 py-2.5 border border-[#15181A] text-xs uppercase tracking-[0.12em] font-semibold font-sans hover:bg-[#15181A] hover:text-white transition-colors"

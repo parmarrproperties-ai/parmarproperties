@@ -4,7 +4,9 @@ import Link from 'next/link';
 import { ExternalLink, ShieldCheck, Phone, Mail, MapPin } from 'lucide-react';
 import { SocialLinks } from '@/site/components/ui/SocialIcons';
 
-export const Footer: React.FC = () => {
+export const Footer: React.FC<{ budgetSlugs?: string[] }> = ({ budgetSlugs }) => {
+  // Only budget pages with flats (when unknown, show all).
+  const bands = budgetSlugs ? BUDGET_BANDS.filter((b) => budgetSlugs.includes(b.slug)) : BUDGET_BANDS;
   return (
     <footer className="bg-[#15181A] text-white border-t border-[#23272A] pt-10 pb-8 sm:py-14 text-sm font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -74,16 +76,18 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Flats by budget: internal links to the budget pages from every page */}
+        {bands.length > 0 ? (
         <div className="py-4 sm:py-5 border-b border-[#23272A]">
           <nav aria-label="Flats by budget" className="flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-2 text-xs font-medium text-[#CFD1CA]">
             <span className="uppercase tracking-[0.2em] text-[11px] text-white/40">Flats by budget</span>
-            {BUDGET_BANDS.map((b) => (
+            {bands.map((b) => (
               <Link key={b.slug} href={budgetPath(b.slug)} className="hover:text-[#C5282F] transition-colors">
                 {b.label}
               </Link>
             ))}
           </nav>
         </div>
+        ) : null}
 
         {/* 3. Office & Direct Advisory Info (Clean 2-Column Layout) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 py-6 sm:py-8 border-b border-[#23272A] text-xs text-[#CFD1CA]">

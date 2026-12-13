@@ -190,20 +190,28 @@ export function TopDevelopers({ properties }: { properties: Property[] }) {
       <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
         {list.map((d) => {
           const n = counts.get(d.slug) ?? 0;
+          const inner = (
+            <>
+              <DeveloperLogo developer={d} />
+              <span className="text-center">
+                <span className="block text-sm font-bold text-[#15181A] group-hover:text-[#C5282F]">{d.name}</span>
+                <span className="block text-[11px] text-[#5B605F]">
+                  {n > 0 ? `${n} project${n === 1 ? '' : 's'} listed` : 'Projects on request'}
+                </span>
+              </span>
+            </>
+          );
+          const card = 'group flex flex-col items-center justify-between gap-3 h-full bg-white border border-[#CFD1CA] p-5 transition-all';
           return (
             <li key={d.slug}>
-              <Link
-                href={developerPath(d)}
-                className="group flex flex-col items-center justify-between gap-3 h-full bg-white border border-[#CFD1CA] hover:border-[#C5282F] hover:shadow-md p-5 transition-all"
-              >
-                <DeveloperLogo developer={d} />
-                <span className="text-center">
-                  <span className="block text-sm font-bold text-[#15181A] group-hover:text-[#C5282F]">{d.name}</span>
-                  <span className="block text-[11px] text-[#5B605F]">
-                    {n > 0 ? `${n} project${n === 1 ? '' : 's'} listed` : 'View profile'}
-                  </span>
-                </span>
-              </Link>
+              {/* Developers with no published project have a noindex page: no link to it. */}
+              {n > 0 ? (
+                <Link href={developerPath(d)} className={`${card} hover:border-[#C5282F] hover:shadow-md`}>
+                  {inner}
+                </Link>
+              ) : (
+                <div className={card}>{inner}</div>
+              )}
             </li>
           );
         })}

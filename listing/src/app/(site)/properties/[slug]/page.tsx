@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
+import { fetchLocations } from '@/site/lib/supabase/locations';
 import { PropertyDetailClient } from '@/site/components/property/PropertyDetailClient';
 import { JsonLd } from '@/site/components/seo/JsonLd';
 import type { Property } from '@/site/types/property';
@@ -20,6 +21,20 @@ export async function generateStaticParams() {
 }
 
 /** Imported listings carry boilerplate SEO copy; treat it as unset so the facts below are used. */
+/**
+ * A listing that was unpublished or deleted: if its slug names a live location
+ * ("lodha-vista-lower-parel" -> "lower-parel"), send visitors and Google to that
+ * location page (308) instead of a dead 404. Longest location slug wins.
+ */
+async function removedListingTarget(slug: string): Promise<string | null> {
+  const locations = await fetchLocations();
+  const s = slug.toLowerCase();
+  const match = locations
+    .filter((l) => l.slug && (s === l.slug || s.endsWith(`-${l.slug}`) || s.includes(`-${l.slug}-`)))
+    .sort((a, b) => b.slug.length - a.slug.length)[0];
+  return match ? `/locations/${match.slug}` : null;
+}
+
 function isBoilerplate(text: string | undefined, property: Property): boolean {
   if (!text) return true;
   return (
@@ -128,6 +143,8 @@ export default async function PropertyDetailPage(
   const property = await fetchPropertyBySlug(params.slug);
 
   if (!property) {
+    const target = await removedListingTarget(params.slug);
+    if (target) permanentRedirect(target);
     notFound();
   }
 
