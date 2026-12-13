@@ -28,6 +28,13 @@
 
 ## 📜 Activity Stream
 
+### [2026-12-13 09:00] — Claude (AI) & Parmar Properties — Redirects for old-site 404s and removed blog posts
+- **Branch:** `claude/wonderful-pascal-4eqpl9`
+- **What Was Done:** From the Search Console report (13 Dec): all 47 reported 404s were old-site addresses (`/locations/...`, `/properties...`, `/code-theme.com/...`, `/$`, `/&`) not covered by the listing-slug redirect. `main-site/vercel.json` now has `redirects` (308): `/locations`, `/locations/:slug` and `/locations/:slug/:rest*` to the listing area page (Juhu, which has no listings, to `/listing/locations`), `/properties` and `/properties/:slug` to `/listing/properties[/slug]`, and the 4 removed blog posts (they returned 200 "Post not found") to `/blog`. `code-theme.com` demo pages stay 404 on purpose.
+- **Files Touched:** `main-site/vercel.json`.
+- **Current State:** JSON valid; redirects take effect after the Vercel deploy (not testable locally).
+- **Next Steps:** after deploy, check `/locations/worli`, `/locations/worli/residential/buy`, `/properties/runwal-malabar` and `/blog/summer-2026-events` all redirect; then re-run Validate fix for Not found (404) and Soft 404. A removed blog post that is not in the list still returns 200 from the client app: add its slug to `vercel.json`.
+
 ### [2026-12-13 08:00] — Claude (AI) & Parmar Properties — Search Console fixes (404s and noindex links)
 - **Branch:** `claude/wonderful-pascal-4eqpl9`
 - **What Was Done:**
